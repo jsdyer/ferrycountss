@@ -33,6 +33,15 @@ def main():
                 page.locator("#route").select_option("FerryHW")
                 page.locator("#weekday").select_option("work")
                 assert "Halifax → Woodside" in page.locator("#finding").inner_text()
+                page.locator("#return-leg").click()
+                assert page.input_value("#comparison") == "FerryWH"
+                page.locator("#swap").click()
+                assert page.input_value("#route") == "FerryWH"
+                page.locator("#swap").click()
+                page.locator('#chart [data-hour="8"]').click()
+                page.locator('#chart [data-hour="8"]').press("ArrowRight")
+                assert page.input_value("#halifax-hour") == "9"
+                assert "route=FerryHW" in page.locator("#halifax-link").get_attribute("href")
                 page.locator("#halifax-area summary").first.click()
                 assert page.locator("#halifax-area tbody tr").count() == 24
                 with page.expect_download() as download:
@@ -54,18 +63,37 @@ def main():
                     "Halifax → Alderney peaked at 00:00, averaging 362 boardings across 1 observed date. "
                     "Alderney → Halifax peaked at 08:00, averaging 4 boardings across 3 observed dates."
                 )
+                page.select_option("#halifax-hour", "0")
+                page.locator("#halifax-picker .lookup").click()
+                assert page.locator("#halifax-table tr.selected th").inner_text() == "00:00"
+                page.select_option("#halifax-hour", "8")
+                readout = page.locator("#halifax-picker .readout").inner_text()
+                assert "4 avg · 3 dates" in readout and "No observations" in readout
                 page.select_option("#harbour","vancouver")
                 page.locator("#splot .spark").first.wait_for()
                 assert page.locator("#srows tr").count() == 24
                 assert "Southbound peaks at" in page.locator("#speak").inner_text()
                 page.select_option("#sseason","Summer")
+                assert page.locator("#splot .strip").evaluate_all(
+                    """bars => bars.some(bar => bar.getBoundingClientRect().height > 2 &&
+                       getComputedStyle(bar).backgroundColor !== 'rgba(0, 0, 0, 0)')"""
+                )
+                page.select_option("#vancouver-hour", "17")
+                page.locator("#vancouver-link").click()
+                page.locator("#splot .spark").first.wait_for()
+                assert page.input_value("#harbour") == "vancouver"
+                assert page.input_value("#vancouver-hour") == "17"
+                assert page.input_value("#sseason") == "Summer"
+                page.locator("#vancouver-picker .lookup").click()
+                assert page.locator("#vancouver-table tr.selected th").inner_text() == "17:00"
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert page.locator("#vancouver-area").is_visible()
                 assert not page.locator("#halifax-area").is_visible()
                 page.select_option("#harbour","halifax")
                 assert page.locator("#halifax-area").is_visible()
                 assert not errors, errors
                 browser.close()
-            print("Browser checks passed: project subpath, route filters, 24 hours, CSV and mobile layout")
+            print("Browser checks passed: project subpath, return trip, 24 hours, table, share links, CSV and mobile layout")
         finally:
             server.shutdown()
 

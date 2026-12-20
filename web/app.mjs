@@ -1,3 +1,4 @@
+import {restore, plotHours} from "./hourly.mjs";
 import {profile} from "./model.mjs";
 const el = id => document.getElementById(id);
 const create = (tag,content,cls) => {
@@ -18,6 +19,18 @@ try {
   el("route").value="FerryHD";el("comparison").value="FerryDH";
   for(const period of [...new Set(cells.map(r=>r[1]))].sort().reverse())el("month").add(new Option(period,period));
   ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].forEach((x,i)=>el("weekday").add(new Option(x,i)));
+  restore("halifax");
+  const returns={FerryHD:"FerryDH",FerryDH:"FerryHD",FerryHW:"FerryWH",FerryWH:"FerryHW"};
+  el("return-leg").onclick=()=>{
+    el("comparison").value=returns[el("route").value];
+    render();
+  };
+  el("swap").onclick=()=>{
+    const old=el("route").value;
+    el("route").value=el("comparison").value;
+    el("comparison").value=old;
+    render();
+  };
   let current;
   function render(){
     const ids=[el("route").value,el("comparison").value], names=ids.map(k=>status.routes[k]);
@@ -25,7 +38,9 @@ try {
     current={results,names};
     el("legend").replaceChildren(...names.map(n=>create("span",n)));
     el("a-col").textContent=names[0];el("b-col").textContent=names[1];
-    const max=Math.max(1,...results.flat().map(r=>r.mean||0));
+    const back=returns[ids[0]];
+    el("return-leg").disabled=!status.routes[back] || ids[1]===back;
+    el("swap").disabled=ids[0]===ids[1];
     const peaks=results.map(series=>series.filter(r=>r.days).sort((a,b)=>b.mean-a.mean)[0]);
     el("finding").textContent = names.map((name, i) => {
       const peak = peaks[i];
@@ -33,22 +48,14 @@ try {
       const dates = peak.days === 1 ? "date" : "dates";
       return `${name} peaked at ${clock(peak.hour)}, averaging ${fmt(peak.mean)} boardings across ${fmt(peak.days)} observed ${dates}.`;
     }).join(" ");
-    const bars=[],table=[];
+    const table=[];
     for(let h=0;h<24;h++){
       const pair=results.map(s=>s[h]),tr=create("tr");tr.append(create("th",clock(h)));
-      for(const r of pair)tr.append(create("td",r.days?fmt(r.mean)+" avg · "+fmt(r.total)+" total · "+r.days+" dates":"No observations"));
+      for(const r of pair)tr.append(create("td",r.days?fmt(r.mean)+" avg · "+fmt(r.total)+" total · "+r.days+(r.days===1?" date":" dates"):"No observations"));
       table.push(tr);
-      if(!pair.some(r=>r.days))continue;
-      const row=create("div",null,"hour"), tracks=create("div",null,"tracks");row.append(create("span",clock(h)),tracks);
-      for (const r of pair){
-        const track=create("div",null,"track"),bar=create("span",null,"bar");
-        bar.style.width=(r.mean||0)/max*82+"%";
-        track.append(bar,create("span",r.days?fmt(r.mean):"—","small"));tracks.append(track);
-      }
-      bars.push(row);
     }
-    el("chart").replaceChildren(...(bars.length?bars:[create("p","No observations for these directions and days.")]));
     el("rows").replaceChildren(...table);
+    plotHours("halifax",names,results.map(series=>series.map(r=>r.mean)),results);
   }
   for(const id of ["route","comparison","month","weekday"])el(id).addEventListener("change",render);
   el("download").addEventListener("click",()=>{

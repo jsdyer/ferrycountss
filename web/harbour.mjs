@@ -1,4 +1,5 @@
-import { by, node, row, options, read, comma } from "./transit-ui.mjs";
+import {restore, plotHours} from "./hourly.mjs";
+import { by, row, options, read, comma } from "./transit-ui.mjs";
 import { profile, peak } from "./sea-model.mjs";
 const hour = (h) => String(h).padStart(2, "0") + ":00";
 try {
@@ -16,6 +17,11 @@ try {
     " · retrieved " +
     data.retrieved +
     " · Pacific time";
+  restore("vancouver");
+  if (typeof data.source==="string" && data.source.startsWith("https://www.translink.ca/")) {
+    by("volume-source").href=data.source;
+    by("volume-source").hidden=false;
+  }
   function draw() {
     const dirs = ["Southbound", "Northbound"],
       stats = profile(
@@ -37,29 +43,11 @@ try {
     });
     by("speak").textContent = findings.join(" ");
     by("srows").replaceChildren();
-    by("splot").replaceChildren();
-    const high = Math.max(
-      1,
-      ...Object.values(stats)
-        .flatMap((x) => Object.values(x))
-        .filter(Number.isFinite),
-    );
+    const series=dirs.map(d=>Array.from({length:24},(_,h)=>stats[d]?.[h]));
     for (let h = 0; h < 24; h++) {
-      const values = dirs.map((d) => stats[d]?.[h]);
-      by("srows").append(row([hour(h), ...values.map(comma)]));
-      if (values.every((v) => v == null)) continue;
-      const item = node("div", null, "spark"),
-        tracks = node("div", null, "tracks");
-      item.append(node("span", hour(h)), tracks);
-      values.forEach((v, i) => {
-        const line = node("div", null, "trackline"),
-          bar = node("span", null, "strip " + (i ? "second" : ""));
-        bar.style.width = (v == null ? 0 : (76 * v) / high) + "%";
-        line.append(bar, node("span", comma(v)));
-        tracks.append(line);
-      });
-      by("splot").append(item);
+      by("srows").append(row([hour(h), ...series.map(values=>comma(values[h]))]));
     }
+    plotHours("vancouver",["Southbound to Waterfront","Northbound to Lonsdale Quay"],series);
   }
   for (const id of ["syear", "sseason", "sday"])
     by(id).addEventListener("change", draw);

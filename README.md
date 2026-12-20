@@ -9,6 +9,10 @@ Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and d
 
 ## Reading the results
 
+Choose an hour on either chart to see both directions side by side. The arrows on your keyboard and the time selector below the chart also step through the day. **Show this hour in the table** opens the corresponding row. On Halifax routes, **Compare return trip** sets the second direction to the reverse of the first. **Swap directions** exchanges the two selections.
+
+**Link to this view** opens a shareable URL with the harbour, filters and clock hour. The figures reflect the latest available edition when the link is opened. A period that has rolled out of the archive falls back to the default selection. Keep the harbours separate when interpreting the figures because their reporting periods and measures differ.
+
 Pick two directions, a weekday or day group, and a month. The bars compare total reported boardings divided by the number of distinct observed dates for that particular route and clock hour. A date with several departures contributes their combined boardings. Missing hours are excluded and explicit zero counts are retained. Each direction’s highlighted peak shows its average and how many observed dates contributed to it. The table and export include the totals and denominators for every hour. The earliest hour wins ties for the peak. Figures describe historical boarding activity and give no direct measurement of vessel capacity.
 
 ## Source and coverage
