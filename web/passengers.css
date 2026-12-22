@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body {margin:0;color:#0e3348;background:#f2f8f9;font:1rem/1.55 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,main,footer{width:min(92%,820px);margin:auto}
+header {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.85rem 0;border-bottom:1px solid #83b1bb;font-weight:700}
+header a:first-child{margin-right:auto;display:flex;align-items:center;gap:.6rem;text-decoration:none}
+a{color:#005a70;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid #d6652f;outline-offset:4px}
+.port{font-size:.88rem;color:#005a70;text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-top:2rem}
+h1,h2{line-height:1.09;text-wrap:balance;letter-spacing:-.035em;margin:.55rem 0}
+h1{font-size:clamp(2rem,5.8vw,3.65rem)}
+.lead{font-size:clamp(1.08rem,2vw,1.25rem)}
+.departures{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#aec9d0;border-radius:15px;overflow:hidden}
+.departures a{display:block;background:#07324a;color:white;text-decoration:none;padding:clamp(.85rem,3vw,1.65rem);font-weight:650}
+.departures strong{display:block;color:#8ee7e7;font:bold clamp(1.85rem,6vw,3.5rem)/1.2 monospace;letter-spacing:-.06em;margin:.4rem 0}
+.departures a:last-child strong{color:#ffbb7b}
+.departures a:focus-visible{outline-offset:-5px;outline-color:white}
+.departures a:hover{background:#06516a}
+.fine,caption{font-size:.92rem;color:#385564}
+section{margin:2rem 0}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+caption{text-align:left;margin-bottom:.6rem}
+td,th{padding:.5rem .65rem;text-align:right}
+td a{display:inline-block;padding:.15rem .1rem;font-weight:700}
+thead{background:#07324a;color:white}
+th:first-child{text-align:left;width:20%}
+tbody tr:nth-child(odd){background:#dceef0}
+tbody tr:hover{background:#fff1cf}
+li{padding:.3rem}
+footer{padding:1rem 0 2rem;border-top:1px solid #83b1bb}
+@media(max-width:510px){td,th{padding:.48rem .2rem;font-size:.9rem}td small{display:block}.departures a{font-size:.86rem}header{font-size:.9rem}}

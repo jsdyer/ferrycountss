@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 Compare Halifax to Alderney against the return direction on weekdays. Expand the hourly figures to see how many dates contributed to each average, or download the comparison as CSV.
 Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type.
+The weekday comparisons use defined commute hours. Open a figure to compare the return trip or check how many dates contributed. The weekend guide separates Saturdays and Sundays.
 <!-- /coolcode:guide -->
 
 ## Reading the results
@@ -36,3 +37,7 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 The separate schedule guard remains a mitigation, not a scheduling guarantee. The independent [CoolCode refresh watchdog](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/refresh-watchdog/README.md) is maintained in GitHub and uses the generated workflow and freshness registry; do not maintain another target list here. Using it requires installation on a Linux server and GitHub credentials with access to this repository. A generated target does not prove that a private server has adopted it; verify the installed service's report. The guard does not collect data, create dummy commits or change source/check timestamps. Successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Passenger guides
+
+The offline build runs `scripts/crossings.py` on each revision. The guide for Alderney and the one for Woodside compare inbound weekday hours from 06:00–10:59 with returns from 15:00–18:59. The weekend guide compares Saturday and Sunday departures using all hours. SeaBus uses the most recent summer profiles. Each Halifax mean sums boardings and divides by the summed date count for that hour, preserving observed zeroes. Run the commands above after a refresh. To add a guide, extend `ROUTES`, review the day group and windows, update the tests and add its path to the catalogue. Publish on main.
