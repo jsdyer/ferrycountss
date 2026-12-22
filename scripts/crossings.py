@@ -140,7 +140,10 @@ def publish(stage,tool):
         route=f'hours/{slug}/'
         inputs = 'Average passengers per hour on summer weekdays' if sea else 'Mean boardings per hour (observed dates)'
         doc=f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Ferry Counts</title><meta name="description" content="{escape(lead)}">
+<title>{title} · CoolCode</title><meta name="description" content="{escape(lead)}">
+<meta name="referrer" content="no-referrer"><meta property="og:type" content="website"><meta property="og:site_name" content="CoolCode">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{escape(lead)}">
+<meta property="og:url" content="https://coolcode.ca{tool['url']}{route}">
 <link rel="canonical" href="https://coolcode.ca{tool['url']}{route}"><link rel="icon" href="../../ferry.svg">
 <link rel="stylesheet" href="../../passengers.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body><header><a href="../../"><img src="../../ferry.svg" alt="" width="38" height="38"> Ferry Counts</a><a href="#counts">Hourly table</a><a href="#source">Source</a></header>
