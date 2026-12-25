@@ -1,4 +1,6 @@
-<!doctype html><html lang="en-CA" data-tool="{{TOOL_ID}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halifax and Vancouver Ferry Passenger Counts · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./quay.css"><script type="module" src="./app.mjs?v=harbour"></script><script type="module" src="./select-harbour.mjs?v=harbour"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA" data-tool="{{TOOL_ID}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halifax and Vancouver Ferry Passenger Counts · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./quay.css">
+<link rel="stylesheet" href="./tides.css"><script type="module" src="./tides.mjs"></script>
+<script type="module" src="./app.mjs?v=harbour"></script><script type="module" src="./select-harbour.mjs?v=harbour"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/ferrycountss/">
 <link rel="icon" type="image/svg+xml" href="./ferry.svg">
@@ -14,6 +16,45 @@
   </div>
 </section>
 <div id="halifax-area">
+<section id="tides" aria-labelledby="tides-title" hidden>
+  <div class="cross-head">
+    <div>
+      <p class="kicker">Halifax Transit · <span id="tides-stamp"></span></p>
+      <h2 id="tides-title">Which way did the crowd go?</h2>
+    </div>
+    <div class="cross-toggle" role="group" aria-label="Compare boarding counts">
+      <button id="tides-total" type="button">Totals</button>
+      <button id="tides-split" type="button">By direction</button>
+    </div>
+  </div>
+  <div id="tides-hours"></div>
+  <div aria-live="polite" aria-atomic="true">
+    <p id="tides-result"></p>
+    <p id="tides-pattern"></p>
+  </div>
+  <div class="cross-filters">
+    <label>Halifax ferry route
+      <select id="tides-route"><option value="woodside">Woodside</option><option value="alderney">Alderney</option></select>
+    </label>
+    <label>Weekday in Halifax
+      <select id="tides-day"></select>
+    </label>
+    <button id="tides-equal" type="button">Equal totals</button>
+    <button id="tides-reverse" type="button">A day in reverse</button>
+  </div>
+  <div class="cross-links">
+    <details id="tides-details">
+      <summary>Check the four counts</summary>
+      <div id="tides-math"></div>
+      <p id="tides-sample"></p>
+      <p>We count boardings across the full clock hour at the departure terminal. One person can board more than once. The counts cannot tell us who returned, how many people were on a particular boat or why a direction changed.</p>
+      <p>These are the directions in the published records. An unusual day could reflect the way the data was recorded. Halifax Transit calls Alderney “Dartmouth”.</p>
+      <p>Fixed comparison from December 1, 2025 to November 30, 2026. We retrieved the records December 25, 2026 UTC. The hourly explorer below updates separately.</p>
+      <p>Halifax Regional Municipality · <a id="tides-source">Check this day at Halifax Transit</a> · <a href="./data/tides.json" download>Saved counts (JSON)</a> · <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a></p>
+    </details>
+    <a id="tides-link">Link to this day</a>
+  </div>
+</section>
 <section aria-labelledby="profile">
 <div class="strip-head">
   <h2 id="profile">Hourly boardings</h2>

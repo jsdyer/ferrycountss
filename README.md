@@ -3,10 +3,26 @@
 [Open Ferry Counts](https://coolcode.ca/ferrycountss/) to compare historical passenger boardings on the Halifax–Alderney and Halifax–Woodside ferries in either direction.
 
 <!-- coolcode:guide -->
-Compare Halifax to Alderney against the return direction on weekdays. Expand the hourly figures to see how many dates contributed to each average, or download the comparison as CSV.
-Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type.
-The weekday comparisons use defined commute hours. Open a figure to compare the return trip or check how many dates contributed. The weekend guide separates Saturdays and Sundays.
+On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit.
+The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type.
 <!-- /coolcode:guide -->
+
+## Which way did the crowd go?
+
+[Open the Woodside comparison](https://coolcode.ca/ferrycountss/?crossing=woodside&date=2025-12-03#tides). Switch between combined totals and the direction split. On Woodside, **Equal totals** alternates between two weekdays. **A day in reverse** finds a day when both directions run against the usual pattern. Each stop on the weekday menu has reports for both hours in both directions.
+
+| Route and local date | Hour starting | To Halifax | From Halifax | Combined |
+| --- | --- | ---: | ---: | ---: |
+| Woodside, Dec 3, 2025 | 7 a.m. | 326 | 64 | 390 |
+| Woodside, Dec 3, 2025 | 4 p.m. | 61 | 329 | 390 |
+| [Alderney, Nov 30, 2026](https://coolcode.ca/ferrycountss/?crossing=alderney&date=2026-11-30#tides) | 8 a.m. | 239 | 49 | 288 |
+| Alderney, Nov 30, 2026 | 4 p.m. | 62 | 226 | 288 |
+
+The comparison covers December 1, 2025 through November 30, 2026. We selected a busy morning hour per route and 4 p.m. on both. More boardings headed towards Halifax in the morning and away in the afternoon on 247 of 249 comparable Woodside weekdays and 251 of 256 at Alderney. Both inequalities must be strict. Each local Monday through Friday with at least one record for each of the four counts qualifies, including holidays with records. Individual departures can still be missing. Recorded zeroes count. We cannot track individuals, infer a reason for an unusual day or confirm that every direction was entered correctly.
+
+The fixed edition preserves these examples as the separate hourly explorer rolls forward. Each row in [the saved counts](web/data/tides.json) holds a service date followed by four arrays of reported counts in time order. The first two cover morning boardings towards Halifax and the opposite direction. The next two cover those directions at 4 p.m. An empty array means no observation. The archive also retains partial dates with at least one report in these windows. The four groups of reported counts and sums appear under **Check the four counts**, with a direct link to the municipal records for the selected day. The source may be revised later.
+
+The December 25, 2026 UTC retrieval reproduced all 4,826 hourly groups of the December 23 profile from 52,371 Halifax Transit records. To check the source again while the period is still available, run `python3 scripts/tides.py > /tmp/ferry-review.json`. It refuses an incomplete or changed profile. Compare the archived routes before publishing any correction. Data provided by Halifax Regional Municipality under the [HRM Open Data Licence](https://data-hrm.hub.arcgis.com/pages/open-data-licence).
 
 ## Reading the results
 

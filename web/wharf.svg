@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 86">
+  <defs>
+    <g id="tree" fill="#15495b"><path d="M0 0l-5 10h3l-5 9h5v5h4v-5h5l-5-9h3z"/></g>
+    <pattern id="glass" width="7" height="6" patternUnits="userSpaceOnUse">
+      <rect width="7" height="6" fill="#28667a"/><path d="M1 2h4" stroke="#a2d4d3" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#589599" d="M0 60V32l85 14 46-7 74 14 36-4 52 2 38-9 40 3 109-19v34z"/>
+  <path fill="#245268" d="M0 61V31h12V17h29v28h11V34h13v13h35V30h17v18h16V37h9v15h23v9z"/>
+  <path fill="url(#glass)" d="M12 23h23v33H12zM47 10h19v46H47zM99 34h12v26H99z"/>
+  <path fill="#11354a" d="M0 62V42h21v-8h18v18h16V39h13v14h10V32h-2l8-13 9 13h-2v18h22V39h12v11h9V48h21v7h21v7z"/>
+  <circle cx="84" cy="36" r="4" fill="#ffe4aa"/>
+  <path d="M47 10h21m-13 0V4m4 6V7m79 48h14m-39-2h9m-113-3h24" stroke="#fff1cf" stroke-width="2"/>
+  <path d="M287 59l26-9 30 5 55-16 20 7 62-18v31" fill="#256266"/>
+  <use href="#tree" x="374" y="27"/><use href="#tree" x="389" y="30"/><use href="#tree" x="455" y="16"/><use href="#tree" x="468" y="20"/>
+  <path fill="#fff1cf" d="M398 59V44l15-12 15 12v15h7V36l10-8 10 8v23z"/>
+  <path stroke="#93472f" stroke-width="4" fill="none" d="M395 45l18-14 18 14m1-8 13-11 13 11"/>
+  <path fill="#11354a" d="M332 56h74V46h9v10h25V42h7v14h33v8H332z"/>
+  <path fill="#5cb7c4" d="M0 61h480v25H0z"/>
+  <path fill="#11354a" d="M0 60h184v4H0zm311 0h169v4H311z"/>
+  <path d="M13 69h37m26 3h34m34-3h40m-48 12h35m147-12h55m-33 10h63m5-10h42m-405 8h15m-45 4h12m419-2h26" stroke="#2c879b" stroke-width="3" fill="none"/>
+  <path d="M155 24q6-4 12 2 4-7 12-6m-4-8q6-2 10 2 3-5 9-4" stroke="#184458" fill="none" stroke-width="2"/>
+  <path d="M109 78h18m18-3h39m105-5h30m-102 9h34m159-5h27" stroke="#ecf9e5" stroke-width="2"/>
+  <path fill="#fffcf0" d="M200 59l4-14h14l5-11h30l5 11h14l4 14z"/>
+  <path fill="#11354a" d="M195 58h86l-8 10h-70zm24-14 2-8h33l3 8z"/>
+  <path d="M197 60h82m-75-14h68m-39-13h10" stroke="#e76738" stroke-width="3"/>
+  <path stroke="#11354a" stroke-width="4" stroke-dasharray="6 3" d="M208 52h61"/>
+  <path stroke="#fff" fill="none" stroke-width="2" d="M188 68q6-3 12 0t12 0h54q6-3 12 0t12 0"/>
+</svg>

@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,12 +25,41 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/ferrycountss/")
                 page.locator("#chart .hour").first.wait_for()
+                page.wait_for_selector("#tides-result:not(:empty)")
+                assert "83.6% to 15.6%" in page.inner_text("#tides-result")
+                assert "247 of 249" in page.inner_text("#tides-pattern")
+                page.click("#tides-details summary")
+                assert "42 + 64 + 109 + 111 = 326" in page.inner_text("#tides-math")
+                page.click("#tides-details summary")
+                page.click("#tides-equal")
+                assert page.input_value("#tides-day") == "2026-10-09"
+                page.click("#tides-reverse")
+                assert page.input_value("#tides-day") == "2026-06-16"
+                assert "other way" in page.inner_text("#tides-pattern")
+                page.select_option("#tides-route", "alderney")
+                assert "251 of 256" in page.inner_text("#tides-pattern")
+                page.locator("#tides-total").press("Enter")
+                assert "288 boardings" in page.inner_text("#tides-result")
+                page.click("#tides-link")
+                page.wait_for_selector("#tides-result:not(:empty)")
+                assert page.input_value("#tides-day") == "2026-11-30"
+                assert page.get_attribute("#tides-total", "aria-pressed") == "true"
+                assert page.locator(".cross-all").count() == 2
+                page.set_viewport_size({"width": 320, "height": 750})
+                page.locator("#tides-split").press("Space")
+                assert page.locator(".cross-half").count() == 2
+                page.select_option("#tides-route", "woodside")
+                page.select_option("#tides-day", "2025-12-03")
+                assert "326" in page.inner_text("#tides-hours")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                assert page.get_attribute("#tides-link","href") == "?crossing=woodside&date=2025-12-03#tides"
+                page.set_viewport_size({"width": 1280, "height": 1000})
                 page.locator("#route").select_option("FerryHW")
                 page.locator("#weekday").select_option("work")
                 assert "Halifax → Woodside" in page.locator("#finding").inner_text()
@@ -42,7 +72,7 @@ def main():
                 page.locator('#chart [data-hour="8"]').press("ArrowRight")
                 assert page.input_value("#halifax-hour") == "9"
                 assert "route=FerryHW" in page.locator("#halifax-link").get_attribute("href")
-                page.locator("#halifax-area summary").first.click()
+                page.locator("#halifax-table summary").click()
                 assert page.locator("#halifax-area tbody tr").count() == 24
                 with page.expect_download() as download:
                     page.locator("#download").click()
