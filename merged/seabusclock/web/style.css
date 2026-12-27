@@ -1,0 +1,263 @@
+:root {
+  font:
+    16px/1.5 "Instrument Sans",
+    "Segoe UI",
+    sans-serif;
+  color: #173f46;
+  background: #f7f5eb;
+  --ink: #173f46;
+  --teal: #147c73;
+  --amber: #aa5028;
+  --line: #bdcec4;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: #14575d;
+  text-underline-offset: 3px;
+}
+header {
+  background: #123f47;
+  color: #fff;
+}
+header nav {
+  padding: 13px 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+header a {
+  color: inherit;
+  font-weight: 650;
+}
+main,
+header nav {
+  width: min(1040px, 92%);
+  margin: auto;
+}
+main {
+  padding-bottom: 4rem;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  margin: 0;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 1.2rem 0 0.65rem;
+}
+h3 {
+  font-size: 1.55rem;
+}
+.lead {
+  font-size: 1.25rem;
+  max-width: 48rem;
+  margin: 0.65rem 0 0;
+}
+.edition {
+  font-size: 0.92rem;
+  color: #425e59;
+  margin: 0.75rem 0;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.filters label {
+  min-width: 8rem;
+  max-width: 100%;
+  flex: 1;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+select,
+input,
+button {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #789a91;
+  background: #fffdf7;
+  border-radius: 4px;
+  padding: 0.55rem 0.65rem;
+}
+select,
+input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.25rem;
+}
+button {
+  cursor: pointer;
+}
+.report {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.finding {
+  background: #e4ecdf;
+  border-left: 5px solid var(--teal);
+  padding: 0.9rem 1rem;
+  font-weight: 650;
+  margin: 1rem 0;
+}
+#finding > p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.crossing {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(1.25rem, 4rem) minmax(0, max-content);
+  align-items: center;
+  gap: clamp(0.35rem, 2.5vw, 0.9rem);
+  margin: 0.7rem 0;
+}
+.crossing-stop {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  line-height: 1.25;
+  font-size: 0.9rem;
+}
+.crossing-stop strong {
+  font-size: clamp(1.15rem, 4vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+}
+.crossing-route {
+  position: relative;
+  border-top: 2px solid var(--teal);
+}
+.crossing-route::after {
+  position: absolute;
+  content: "";
+  right: 0;
+  top: -0.3rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--teal);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.48rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 0.86rem;
+}
+details {
+  margin: 1rem 0;
+}
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+  margin-top: 2rem;
+  font-size: 0.93rem;
+}
+.spark {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.tracks {
+  display: grid;
+  gap: 3px;
+  padding: 0.15rem 0;
+}
+.trackline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.strip {
+  display: inline-block;
+  height: 9px;
+  background: var(--teal);
+}
+.second {
+  background: var(--amber);
+}
+.legend {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.65em;
+  background: var(--teal);
+  margin-right: 0.3rem;
+}
+.legend span + span:before {
+  background: var(--amber);
+}
+.kpi {
+  font-size: 1.1rem;
+}
+.note {
+  font-size: 0.93rem;
+  color: #425e59;
+}
+.error {
+  color: #922c18;
+}
+.tablelink {
+  padding: 0.15rem 0.4rem;
+}
+.intro {
+  padding: clamp(1.4rem, 4vw, 2.5rem) 0 clamp(1.1rem, 2.5vw, 1.8rem);
+}
+@media (max-width: 560px) {
+  .filters label {
+    min-width: 43%;
+  }
+  th,
+  td {
+    padding: 0.45rem 0.35rem;
+  }
+  table {
+    font-size: 0.88rem;
+  }
+  .spark {
+    grid-template-columns: 2.8rem 1fr;
+  }
+}
+
+.place-evidence{margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:.4rem;overflow-wrap:anywhere}.place-evidence p{margin:.35rem 0}.place-evidence ul{margin:.6rem 0;padding-left:1.35rem}.place-evidence li{margin:.3rem 0}
+ .route-links{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem}.route-links a{font-weight:650}

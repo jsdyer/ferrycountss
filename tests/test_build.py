@@ -14,6 +14,8 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
+        shutil.copytree(ROOT / "merged/seabusclock", self.root / "merged/seabusclock",
+                        ignore=shutil.ignore_patterns("dist", "browser-checks", "__pycache__"))
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -33,6 +35,26 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_both_seabus_addresses_publish_one_verified_edition(self):
+        build(self.root)
+        output = self.root / "dist"
+        clock = output / "seabusclock"
+        for filename in ("seabus.json", "seabus-status.json"):
+            self.assertEqual((clock / "data" / filename).read_bytes(), (output / "data" / filename).read_bytes())
+        for page in ("index.html", "waterfront-to-lonsdale-quay.html", "lonsdale-quay-to-waterfront.html"):
+            text = (clock / page).read_text()
+            url = "https://coolcode.ca/ferrycountss/seabusclock/" + page.removesuffix("index.html")
+            self.assertIn(f'rel="canonical" href="{url}"', text)
+            self.assertEqual(text.count("/assets/tool-metrics.js"), 1)
+            self.assertIn('data-tool="seabusclock"', text)
+        before = (clock / "data/seabus-status.json").read_bytes()
+        summary = json.loads(before)
+        summary["records"] -= 1
+        (self.root / "web/data/seabus-status.json").write_text(json.dumps(summary))
+        with self.assertRaisesRegex(ValueError, "passenger profile disagrees"):
+            build(self.root)
+        self.assertEqual((clock / "data/seabus-status.json").read_bytes(), before)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

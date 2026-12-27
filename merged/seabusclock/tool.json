@@ -1,0 +1,56 @@
+{
+  "id": "seabusclock",
+  "title": "SeaBus Clock",
+  "description": "Find the busiest SeaBus hours by direction and see the scheduled gap between sailings.",
+  "category": "places",
+  "tags": [
+    "TransLink",
+    "SeaBus",
+    "Vancouver",
+    "North Vancouver",
+    "ferry",
+    "ridership"
+  ],
+  "icon": "route",
+  "url": "/ferrycountss/seabusclock/",
+  "source": "https://github.com/jsdyer/ferrycountss/tree/main/merged/seabusclock",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "snapshot",
+    "detail": "TransLink publishes seasonal hourly SeaBus volumes and a separate timetable for Waterfront and Lonsdale Quay.",
+    "cadence": "Daily timetable · Monthly performance check",
+    "probes": [
+      {
+        "label": "Data retrieved",
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/seabus-status.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "hourly volume records"
+        }
+      },
+      {
+        "label": "Coverage",
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/seabus-status.json",
+        "path": [
+          "start"
+        ],
+        "end_path": [
+          "end"
+        ]
+      },
+      {
+        "label": "Timetable retrieved",
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/status.json",
+        "path": [
+          "retrieved"
+        ]
+      }
+    ]
+  }
+}

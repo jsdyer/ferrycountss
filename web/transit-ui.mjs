@@ -25,3 +25,10 @@ export async function read(path) {
   if (!res.ok) throw Error("Source snapshot unavailable");
   return res.json();
 }
+
+// Round trips from the timetable use a fragment. Previously shared
+// passenger views keep accepting the original query string.
+export function harbourParams() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  return hash.get("harbour") === "vancouver" ? hash : new URLSearchParams(location.search);
+}

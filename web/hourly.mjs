@@ -1,4 +1,4 @@
-import { by, node, comma } from "./transit-ui.mjs";
+import { by, node, comma, harbourParams } from "./transit-ui.mjs";
 
 const fields = {
   halifax: ["route","comparison","weekday","month"],
@@ -8,7 +8,7 @@ const selection = {};
 const clock = h => String(h).padStart(2,"0")+":00";
 
 export function restore(port) {
-  const params = new URLSearchParams(location.search);
+  const params = harbourParams();
   if (params.get("harbour") !== port) return;
   for (const id of fields[port]) {
     const value = params.get(id);
@@ -129,6 +129,7 @@ export function plotHours(port,names,series,observations) {
       return line;
     }));
     updateLink(port);
+    if (!local) panel.dispatchEvent(new Event("seabus-hour"));
   }
   pick(initial);
 }

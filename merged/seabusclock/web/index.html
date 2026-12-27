@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vancouver SeaBus Schedules and Passenger Counts · {{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <link rel="icon" href="../ferry.svg">
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs?v=route-summary"></script>
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+  <body data-tool="{{TOOL_ID}}" data-tool-id="seabusclock">
+    <header>
+      <nav>
+        <a href="https://coolcode.ca/#places">← CoolCode.ca</a
+        ><a href="{{SOURCE_URL}}#readme">Sources and guide ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Vancouver SeaBus Schedules and Passenger Counts</h1>
+        <p class="lead">Find a scheduled sailing between downtown Vancouver and North Vancouver, or <a href="#seabus-profile">see when the SeaBus was busiest</a>.</p>
+      </div>
+      <!-- place-example -->
+      <section class="report">
+        <h2>Find a SeaBus crossing</h2>
+        <p>
+          Choose your terminal and departure time. Times are scheduled by TransLink and shown in Vancouver time.
+        </p>
+        <div class="filters">
+          <label
+            >Departing terminal<select id="terminal">
+              <option value="Waterfront">Waterfront</option>
+              <option value="Lonsdale Quay">Lonsdale Quay</option>
+            </select></label
+          ><label>Service date<input id="date" type="date" /></label
+          ><label
+            >From Pacific time<input id="time" type="time" value="08:00"
+          /></label>
+        </div>
+        <div id="finding" role="status" class="finding">Looking up scheduled sailings…</div>
+        <p id="edition" class="edition"></p>
+        <p><a id="compare-hour" href="../#harbour=vancouver">Compare this hour in Ferry Counts</a></p>
+        <details>
+          <summary>Sailings from this time</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Depart</th>
+                  <th>Arrive</th>
+                  <th>Gap to next sailing</th>
+                </tr>
+              </thead>
+              <tbody id="sailrows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <p class="route-links" aria-label="SeaBus directions"><!-- place-links --></p>
+      <section id="seabus-profile" class="report">
+        <h2>Historical passenger patterns</h2>
+        <p>
+          Compare the published average volume in each clock hour between
+          Waterfront and Lonsdale Quay.
+        </p>
+        <p id="sea-edition" class="edition"></p>
+        <div class="filters">
+          <label>Year<select id="syear"></select></label
+          ><label
+            >Season<select id="sseason">
+              <option value="Fall">Fall</option>
+              <option value="Summer">Summer</option>
+            </select></label
+          ><label
+            >Days<select id="sday">
+              <option value="MF">Weekdays</option>
+              <option value="Sat">Saturday</option>
+              <option value="Sun/Hol">Sunday / holiday</option>
+            </select></label
+          >
+        </div>
+        <p class="finding" id="speak" role="status">
+          Loading seasonal figures…
+        </p>
+        <p class="legend">
+          <span>Southbound to Waterfront</span
+          ><span>Northbound to Lonsdale Quay</span>
+        </p>
+        <div id="splot" aria-hidden="true"></div>
+        <details>
+          <summary>Hourly passenger figures</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hour</th>
+                  <th>Southbound</th>
+                  <th>Northbound</th>
+                </tr>
+              </thead>
+              <tbody id="srows"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="note">
+          Each value is a seasonal average for an hour and direction. A dash
+          means no published value.
+          <a
+            href="https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network"
+            >TransLink performance review ↗</a
+          >
+        </p>
+      </section>
+      <noscript>Enable JavaScript to explore the data.</noscript>
+      <footer>
+        <a
+          href="https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network"
+          >Transit Service Performance Review ↗</a
+        >
+        ·
+        <a
+          href="https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources/gtfs/gtfs-data"
+          >GTFS schedule and terms ↗</a
+        >
+        <p>
+          Route and arrival data used in this product or service is provided by
+          permission of TransLink. TransLink assumes no responsibility for the
+          accuracy or currency of the Data used in this product or service.
+        </p>
+        <p>
+          <a href="../"
+            >Explore Halifax and Vancouver in Ferry Counts</a
+          >
+        </p>
+       <a href="https://coolcode.ca/report/?tool=ferrycountss" referrerpolicy="no-referrer">Report an issue</a></footer>
+    </main>
+  </body>
+</html>

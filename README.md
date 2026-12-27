@@ -4,7 +4,7 @@
 
 <!-- coolcode:guide -->
 On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit.
-The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type.
+The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates.
 <!-- /coolcode:guide -->
 
 ## Which way did the crowd go?
@@ -44,12 +44,24 @@ Run `python3 scripts/refresh.py` to update the two JSON files under `web/data/`.
 
 ## Vancouver SeaBus
 
-TransLink’s [seasonal performance review](https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network) supplies average daily passenger volume for each published hour and direction, shown in Pacific time. Use the harbour selector to see each agency’s own dates and units. No observed-date denominators are published in the SeaBus file. A missing figure is distinct from a reported zero. The monthly refresh checks for the latest edition. Run `python3 scripts/refresh_seabus.py` to update it. [SeaBus Clock](https://coolcode.ca/seabusclock/) adds the dated timetable.
+TransLink’s [seasonal performance review](https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network) supplies average daily passenger volume for each published hour and direction, shown in Pacific time. Use the harbour selector to see each agency’s own dates and units. No observed-date denominators are published in the SeaBus file. A missing figure is distinct from a reported zero. The monthly refresh checks for the latest edition. Run `python3 scripts/refresh_seabus.py` to update it. [SeaBus Clock](https://coolcode.ca/ferrycountss/seabusclock/) adds the dated timetable.
+
+### SeaBus Clock
+
+[Compare Vancouver passenger volumes](https://coolcode.ca/ferrycountss/?harbour=vancouver), select an hour and choose a timetable date. The scheduled departure cards use that hour in Pacific time for both directions. Each opens the full timetable with the same terminal, time and date. Check the [Waterfront](https://coolcode.ca/ferrycountss/seabusclock/waterfront-to-lonsdale-quay.html) and [Lonsdale Quay](https://coolcode.ca/ferrycountss/seabusclock/lonsdale-quay-to-waterfront.html) examples for a published morning. A historical passenger average cannot predict the load or the operating status of a particular trip.
+
+The [original SeaBus Clock](https://github.com/jsdyer/seabusclock/tree/0d5b91bdf4c02ab471d3367d80b7076631a1e207) is maintained in [merged/seabusclock](merged/seabusclock/). Before combining the jobs, both repositories had byte-identical TSPR collectors, passenger profiles and status files. Both published pairs also matched. The December 4 check covered 697 hourly readings from 2023 to 2025. The single monthly check runs on the third at 10:53 UTC. The build uses `web/data/seabus.json` and `web/data/seabus-status.json` for both the existing Ferry Counts data URLs used by Harbour Now and the corresponding nested Clock URLs. Halifax data paths are unchanged.
+
+The separate daily [TransLink timetable](https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources/gtfs/gtfs-data) import runs at 08:53 UTC. Use `python3 merged/seabusclock/scripts/refresh.py` to update it locally, optionally with `--feed /path/to/google_transit.zip`. Both directions, calendar exceptions, overnight sailings and missed-sailing gaps use the same dated schedule. The transfer between views uses URL fragments. All schedule choices are processed on this device.
+
+Run `node --test tests/*.test.mjs merged/seabusclock/tests/*.test.mjs`, then run `python3 -m unittest discover -s tests -v` and `python3 -m unittest discover -s merged/seabusclock/tests -v`. Build with `python3 scripts/build.py`. With Chromium and the test dependencies installed, run `python3 tests/browser_smoke.py` and `python3 merged/seabusclock/tests/browser_smoke.py`. Publish reviewed changes to main. The combined Pages workflow checks both tools before deployment.
+
+Route and arrival data used in this product or service is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service.
 
 <!-- schedule-reliability -->
 ## Schedule reliability
 
-GitHub Actions schedules refreshes through [refresh-seabus.yml](.github/workflows/refresh-seabus.yml) and [refresh.yml](.github/workflows/refresh.yml). GitHub can disable public schedules after 60 days of inactivity. The weekly [schedule guard](.github/workflows/schedule-guard.yml) asks GitHub to keep the listed workflows and the guard itself enabled. It can restore workflows disabled for inactivity, respects manual disables and never collects data.
+GitHub Actions schedules refreshes through [refresh-seabus-clock.yml](.github/workflows/refresh-seabus-clock.yml), [refresh-seabus.yml](.github/workflows/refresh-seabus.yml) and [refresh.yml](.github/workflows/refresh.yml). GitHub can disable public schedules after 60 days of inactivity. The weekly [schedule guard](.github/workflows/schedule-guard.yml) asks GitHub to keep the listed workflows and the guard itself enabled. It can restore workflows disabled for inactivity, respects manual disables and never collects data.
 
 The [CoolCode VPS watchdog](https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog) checks the central registry every five minutes. With GitHub App access, it can request an overdue run through GitHub Actions after a grace period. A dispatch alone does not confirm publication. Compare the [run history](https://github.com/jsdyer/ferrycountss/actions) with the published timestamps in the [target list](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/refresh-watchdog/targets.json).
 <!-- /schedule-reliability -->

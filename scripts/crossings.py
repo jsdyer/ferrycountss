@@ -105,7 +105,7 @@ def vancouver(stage):
     if not sea['source'].startswith('https://www.translink.ca/'):
         raise ValueError('Check TransLink download URL')
     source = (f'<a href="{escape(sea["source"])}">TransLink seasonal passenger volumes (CSV)</a> · '
-              '<a href="../../data/seabus.json">All published profiles (JSON)</a> · <a href="/seabusclock/">Check the SeaBus timetable</a>')
+              '<a href="../../data/seabus.json">All published profiles (JSON)</a> · <a href="../../seabusclock/">Check the SeaBus timetable</a>')
     method = ('TransLink publishes average passenger volume by clock hour, direction, season and type of day. '
               'It does not supply a count of observed dates for these averages. Dashes mark unpublished hours. Each direction is ranked separately.')
     sub='How do weekends compare?'

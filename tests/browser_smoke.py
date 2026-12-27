@@ -119,6 +119,33 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert page.locator("#vancouver-area").is_visible()
                 assert not page.locator("#halifax-area").is_visible()
+                # Both directions should open at the selected hour without sending
+                # schedule choices in a request or changing the profile edition.
+                page.locator("#clock-legs a").first.wait_for()
+                page.select_option("#sday", "Sat")
+                for index, terminal in enumerate(("Lonsdale Quay", "Waterfront")):
+                    departure = page.locator("#clock-legs strong").nth(index).inner_text().split(" → ")[0]
+                    day = page.input_value("#clock-day")
+                    assert "17:00" in page.inner_text("#clock-heading")
+                    assert "minutes later" in page.locator("#clock-legs div").nth(index).inner_text()
+                    page.locator("#clock-legs a").nth(index).click()
+                    page.locator("#sailrows tr").first.wait_for(state="attached")
+                    assert "/ferrycountss/seabusclock/#terminal=" in page.url
+                    assert page.input_value("#date") == day
+                    assert page.input_value("#terminal") == terminal
+                    assert page.input_value("#time") == "17:00"
+                    assert page.input_value("#sseason") == "Summer"
+                    assert page.input_value("#sday") == "Sat"
+                    assert departure == page.locator("#finding .crossing-stop strong").first.inner_text()
+                    page.locator("#compare-hour").click()
+                    page.locator("#clock-legs a").first.wait_for()
+                    page.locator("#splot .spark").first.wait_for()
+                    assert page.input_value("#harbour") == "vancouver"
+                    assert page.input_value("#sseason") == "Summer"
+                    assert page.input_value("#sday") == "Sat"
+                    assert page.input_value("#vancouver-hour") == "17"
+                page.set_viewport_size({"width": 320, "height": 740})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.select_option("#harbour","halifax")
                 assert page.locator("#halifax-area").is_visible()
                 assert not errors, errors

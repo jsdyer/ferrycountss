@@ -6,10 +6,12 @@ from pathlib import Path
 from crossings import publish
 import re
 import shutil
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -63,6 +65,8 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
         if tool["id"] == "ferrycountss":
+            from merged.seabusclock.scripts.build import stage_clock
+            stage_clock(root / "merged/seabusclock", stage / "seabusclock", stage / "data")
             publish(stage, tool)
         (stage / ".nojekyll").touch()
         if output.exists():

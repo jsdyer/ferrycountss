@@ -1,17 +1,18 @@
 <!doctype html><html lang="en-CA" data-tool="{{TOOL_ID}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halifax and Vancouver Ferry Passenger Counts · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./quay.css">
 <link rel="stylesheet" href="./tides.css"><script type="module" src="./tides.mjs"></script>
+<script type="module" src="./clock-preview.mjs"></script>
 <script type="module" src="./app.mjs?v=harbour"></script><script type="module" src="./select-harbour.mjs?v=harbour"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/ferrycountss/">
 <link rel="icon" type="image/svg+xml" href="./ferry.svg">
-</head><body>
+</head><body data-tool-id="ferrycountss">
 <header><div class="wrap"><a href="https://coolcode.ca/#places">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Data &amp; guide</a></div></header>
 <main class="wrap">
 <section class="poster" aria-labelledby="cover">
   <div class="title">
     <p class="kicker">Canada · Passenger archive</p>
     <h1 id="cover">Ferry <em>Counts</em></h1>
-    <p class="intro">When do the most passengers cross the harbour? Explore historical boardings by hour and direction.</p>
+    <p class="intro">Compare passenger counts by hour and direction, or <a href="./seabusclock/">check the SeaBus timetable</a>.</p>
     <label class="port">Harbour<select id="harbour"><option value="halifax">Halifax Harbour</option><option value="vancouver">Vancouver Harbour</option></select></label>
   </div>
 </section>
@@ -75,11 +76,26 @@
 <details id="halifax-table"><summary>Hourly figures and sample sizes</summary><div class="table-wrap"><table><thead><tr><th>Hour, Halifax time</th><th id="a-col"></th><th id="b-col"></th></tr></thead><tbody id="rows"></tbody></table></div><button id="download" type="button">Download this comparison as CSV</button></details></section>
 <footer>Halifax Transit records boardings at each departure terminal. Each hourly average uses only dates with a recorded count for that direction and hour. A recorded zero counts. A blank means there were no observations. The publisher can take two to four weeks to add records. <a href="https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Transit_Ferry_Passenger_Counts/FeatureServer/0">Halifax Transit source</a> <a href="https://coolcode.ca/report/?tool=ferrycountss" referrerpolicy="no-referrer">Report an issue</a></footer>
 </div><div id="vancouver-area" hidden><section id="seabus-profile" class="report"><h2>SeaBus passenger patterns</h2><p>Compare the published average volume in each clock hour between Waterfront and Lonsdale Quay.</p><p id="sea-edition" class="edition"></p><div class="filters"><label>Year<select id="syear"></select></label><label>Season<select id="sseason"><option value="Fall">Fall</option><option value="Summer">Summer</option></select></label><label>Days<select id="sday"><option value="MF">Weekdays</option><option value="Sat">Saturday</option><option value="Sun/Hol">Sunday / holiday</option></select></label></div><div class="actions">
+  <a href="#crossings">Check sailings for this hour ↓</a>
   <a class="permalink" id="vancouver-link" hidden>Link to this view</a>
 </div>
 <figure><figcaption><strong>Average passengers by hour</strong></figcaption><p class="legend"><span>Southbound to Waterfront</span><span>Northbound to Lonsdale Quay</span></p><div id="splot"></div>
 <div id="vancouver-picker"></div>
 <p class="finding" id="speak" role="status">Loading seasonal figures…</p>
-</figure><details id="vancouver-table"><summary>Hourly passenger figures</summary><div class="scroll"><table><thead><tr><th>Hour</th><th>Southbound</th><th>Northbound</th></tr></thead><tbody id="srows"></tbody></table></div></details><p class="note">Each value is a seasonal average for an hour and direction. A dash means no published value. <a href="https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network">TransLink performance review</a> <a id="volume-source" hidden>Download the source CSV</a></p></section><p><a href="https://coolcode.ca/seabusclock/">View SeaBus Clock and the sailing schedule</a></p></div><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
+</figure><details id="vancouver-table"><summary>Hourly passenger figures</summary><div class="scroll"><table><thead><tr><th>Hour</th><th>Southbound</th><th>Northbound</th></tr></thead><tbody id="srows"></tbody></table></div></details><p class="note">Each value is a seasonal average for an hour and direction. A dash means no published value. <a href="https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network">TransLink performance review</a> <a id="volume-source" hidden>Download the source CSV</a></p></section><section id="crossings" aria-labelledby="clock-heading">
+  <div class="strip-head">
+    <h2 id="clock-heading">Scheduled SeaBus crossings</h2>
+    <label>Service date<input type="date" id="clock-day" disabled></label>
+  </div>
+  <p>Pick an hour on the chart above. These are scheduled times for your chosen date. Historical passenger averages do not predict how busy a sailing will be.</p>
+  <div id="clock-legs" aria-live="polite">Loading the timetable…</div>
+  <p class="edition" id="clock-edition"></p>
+  <nav aria-label="SeaBus schedules"><a href="./seabusclock/">SeaBus Clock</a>
+    <a href="./seabusclock/waterfront-to-lonsdale-quay.html">Waterfront morning example</a>
+    <a href="./seabusclock/lonsdale-quay-to-waterfront.html">Lonsdale Quay morning example</a>
+    <a href="https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources/gtfs/gtfs-data">TransLink timetable and terms</a>
+  </nav>
+  <p class="edition">Route and arrival data used in this product or service is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service.</p>
+</section></div><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
 <!-- passenger-guides -->
 </main></body></html>

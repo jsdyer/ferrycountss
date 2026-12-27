@@ -147,3 +147,13 @@ summary{padding:.7rem;background:#dcebea}
   .actions button{font-size:.82rem;flex:auto}
   #legend,.legend{display:grid}
 }
+
+#crossings{margin:1.4rem 0;padding:clamp(.85rem,2vw,1.4rem);background:#e3f0f3;border-top:.34rem solid var(--green)}
+#crossings .strip-head{margin-top:0;align-items:center}
+#clock-day{display:block;max-width:100%;padding:.45rem;background:white;color:var(--ink);border:1px solid #759495;border-radius:.25rem;font:inherit}
+#clock-legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem}
+#clock-legs div{padding:1rem;background:white;border:1px solid var(--line);border-radius:.35rem}
+#clock-legs h3{font-size:1rem;margin:0 0 .5rem}
+#clock-legs strong{display:block;font-size:1.32rem;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--green)}
+#clock-legs a{font-weight:700}
+#crossings nav{display:flex;flex-wrap:wrap;gap:.5rem 1.35rem;font-weight:650}

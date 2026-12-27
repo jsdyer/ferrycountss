@@ -20,15 +20,22 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
-      - run: python3 scripts/refresh_seabus.py
-      - run: node --test tests/*.test.mjs
+      - name: Refresh shared SeaBus passenger volumes
+        run: python3 scripts/refresh_seabus.py
+      - run: node --test tests/*.test.mjs merged/seabusclock/tests/*.test.mjs
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m unittest discover -s merged/seabusclock/tests -v
       - run: python3 scripts/build.py
+      - name: Verify the same passenger edition at both addresses
+        run: |
+          cmp dist/data/seabus.json dist/seabusclock/data/seabus.json
+          cmp dist/data/seabus-status.json dist/seabusclock/data/seabus-status.json
       - name: Commit the validated snapshot and rebuild Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet -- web/data; then
-            git add web/data
+          if ! git diff --quiet -- web/data/seabus{,-status}.json; then
+            git add -- web/data/seabus{,-status}.json
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh SeaBus passenger volumes'
             git push origin HEAD:main
             gh workflow run pages.yml --ref main

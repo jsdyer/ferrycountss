@@ -1,0 +1,44 @@
+name: Refresh SeaBus timetable
+on:
+  schedule:
+    - cron: '53 8 * * *'
+  workflow_dispatch:
+concurrency:
+  group: ferry-data
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Refresh SeaBus GTFS timetable
+        run: python3 merged/seabusclock/scripts/refresh.py
+      - run: node --test tests/*.test.mjs merged/seabusclock/tests/*.test.mjs
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m unittest discover -s merged/seabusclock/tests -v
+      - run: python3 scripts/build.py
+      - name: Verify the same passenger edition at both addresses
+        run: |
+          cmp dist/data/seabus.json dist/seabusclock/data/seabus.json
+          cmp dist/data/seabus-status.json dist/seabusclock/data/seabus-status.json
+      - name: Commit the validated snapshot and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- merged/seabusclock/web/data/{schedule,status}.json; then
+            git add -- merged/seabusclock/web/data/{schedule,status}.json
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh SeaBus timetable'
+            git push origin HEAD:main
+            gh workflow run pages.yml --ref main
+          elif [ "${GITHUB_RUN_ATTEMPT}" -gt 1 ]; then
+            gh workflow run pages.yml --ref main
+          fi

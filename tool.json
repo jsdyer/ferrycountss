@@ -1,7 +1,7 @@
 {
   "id": "ferrycountss",
   "title": "Ferry Counts",
-  "description": "Compare hourly passenger patterns on Halifax harbour ferries and Vancouver’s SeaBus.",
+  "description": "Compare hourly passenger patterns on Halifax ferries and Vancouver’s SeaBus, then check scheduled SeaBus crossings and gaps between sailings.",
   "category": "places",
   "tags": [
     "Halifax",
@@ -13,7 +13,14 @@
     "Nova Scotia",
     "Vancouver",
     "SeaBus",
-    "British Columbia"
+    "British Columbia",
+    "SeaBus Clock",
+    "TransLink",
+    "GTFS",
+    "timetable",
+    "Waterfront",
+    "Lonsdale Quay",
+    "North Vancouver"
   ],
   "icon": "route",
   "url": "/ferrycountss/",
@@ -22,8 +29,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Halifax Transit supplies dated boarding counts and TransLink publishes seasonal SeaBus averages by hour and direction.",
-    "cadence": "Weekly Halifax · Monthly SeaBus edition check",
+    "detail": "Halifax Transit supplies dated boarding counts. TransLink publishes seasonal SeaBus averages and a separate timetable for both directions.",
+    "cadence": "Weekly Halifax · Monthly SeaBus passenger profiles · Daily SeaBus timetable",
     "probes": [
       {
         "label": "Halifax retrieved",
@@ -53,7 +60,13 @@
         "url": "https://coolcode.ca/ferrycountss/data/seabus-status.json",
         "path": [
           "retrieved"
-        ]
+        ],
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "hourly volume records"
+        }
       },
       {
         "label": "SeaBus coverage",
@@ -63,6 +76,20 @@
         ],
         "end_path": [
           "end"
+        ]
+      },
+      {
+        "label": "Shared SeaBus profile retrieved",
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/seabus-status.json",
+        "path": [
+          "retrieved"
+        ]
+      },
+      {
+        "label": "Timetable retrieved",
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/status.json",
+        "path": [
+          "retrieved"
         ]
       }
     ]
