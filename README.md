@@ -5,7 +5,20 @@
 <!-- coolcode:guide -->
 On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit.
 The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates.
+Choose Alderney and try **From Halifax** or **From Dartmouth** to see the harbour through a ferry window. Switch sides to spot Georges Island and compare the morning and afternoon boardings for that direction.
 <!-- /coolcode:guide -->
+
+## Which window should I choose?
+
+[Open Ferry Window](https://coolcode.ca/ferrycountss/ferrywindow/). Leaving Halifax, look left for Purdy’s Wharf and right for Georges Island. Leaving Dartmouth, swap sides. Try the 30-second preview, move the slider or create SRT and WebVTT subtitles for your own video.
+
+[Try November 30, 2026](https://coolcode.ca/ferrycountss/?crossing=alderney&date=2026-11-30#tides). Choose a departure terminal to bring the selected weekday into the guide. Each direction shows recorded boardings during the 8 a.m. and 4 p.m. hours at the departure terminal. These historical totals cover multiple sailings and cannot predict conditions on your trip.
+
+The build derives the guide’s figures from the same four groups of counts used in Ferry Counts. It skips dates missing a group and includes recorded zeroes. The landmark guide uses a fixed 12-minute reference crossing. Its illustrations are independent of the passenger counts.
+
+For offline use, open the new guide URL while online and choose **Save for offline use**. The guide saves its own files only. GPS is optional and coordinates, caption times and video stay on your device. See [Ferry Window sources, instructions and customization](merged/ferrywindow/README.md).
+
+The parent build publishes both Ferry Window and SeaBus Clock. The guide’s original source and tests live in `merged/ferrywindow/` from `jsdyer/ferrywindow` commit `7542d77`. See the combined entry points in `scripts/build.py` and `tests/browser_smoke.py`.
 
 ## Which way did the crowd go?
 

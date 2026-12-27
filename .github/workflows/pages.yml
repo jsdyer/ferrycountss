@@ -23,11 +23,13 @@ jobs:
         with:
           node-version: '24'
       - name: Test the application
-        run: node --test tests/*.test.mjs merged/seabusclock/tests/*.test.mjs
+        run: node --test tests/*.test.mjs merged/seabusclock/tests/*.test.mjs merged/ferrywindow/tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
       - name: Test timetable import and standalone build
         run: python3 -m unittest discover -s merged/seabusclock/tests -v
+      - name: Test the illustrated passenger guide
+        run: python3 -m unittest discover -s merged/ferrywindow/tests -v
       - name: Build the static application
         run: python3 scripts/build.py
       - name: Check whether the tool has been initialized
@@ -50,6 +52,8 @@ jobs:
         run: python3 tests/browser_smoke.py
       - name: Check both SeaBus directions in the combined site
         run: python3 merged/seabusclock/tests/browser_smoke.py
+      - name: Test Ferry Window GPS, subtitles and offline replay
+        run: python3 merged/ferrywindow/tests/browser_smoke.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -63,3 +63,10 @@
   .cross-filters label{grid-column:1/-1}
   #tides .cross-filters button{font-size:.82rem}
 }
+
+#tides-window:not([hidden]) {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;
+  margin:0 0 1rem;padding:.85rem 1rem;background:#0e3348;color:#fff;border-radius:.55rem
+}
+#tides-window span {flex:1 1 12rem;font-size:.94rem}
+#tides-window a {padding:.4rem 0;font-weight:700;color:#9ff6e3;text-underline-offset:.22em}

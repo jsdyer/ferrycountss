@@ -67,6 +67,9 @@ def build(root=ROOT):
         if tool["id"] == "ferrycountss":
             from merged.seabusclock.scripts.build import stage_clock
             stage_clock(root / "merged/seabusclock", stage / "seabusclock", stage / "data")
+            from merged.ferrywindow.scripts.build import build as build_window
+            build_window(root / "merged/ferrywindow", destination=stage / "ferrywindow",
+                         comparison=stage / "data/tides.json")
             publish(stage, tool)
         (stage / ".nojekyll").touch()
         if output.exists():

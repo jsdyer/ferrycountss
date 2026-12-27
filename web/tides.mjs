@@ -35,6 +35,12 @@ function mount(archive) {
       get(id).disabled = next<0 || (next===index && !totals);
     }
     get("link").href = href(route,day.date,totals);
+    get("window").hidden = route !== "alderney";
+    if (route === "alderney") {
+      for (const from of ["halifax","alderney"]) {
+        get(from).href = "./ferrywindow/?" + new URLSearchParams({from,date:day.date});
+      }
+    }
     get("source").href = sourceLink(route,day.date);
     get("total").setAttribute("aria-pressed",String(totals));
     get("split").setAttribute("aria-pressed",String(!totals));

@@ -12,7 +12,7 @@
   <div class="title">
     <p class="kicker">Canada · Passenger archive</p>
     <h1 id="cover">Ferry <em>Counts</em></h1>
-    <p class="intro">Compare passenger counts by hour and direction, or <a href="./seabusclock/">check the SeaBus timetable</a>.</p>
+    <p class="intro">Compare hourly passenger counts, <a href="./ferrywindow/">pick a window on the Alderney ferry</a> or <a href="./seabusclock/">check SeaBus times</a>.</p>
     <label class="port">Harbour<select id="harbour"><option value="halifax">Halifax Harbour</option><option value="vancouver">Vancouver Harbour</option></select></label>
   </div>
 </section>
@@ -43,6 +43,12 @@
     <button id="tides-equal" type="button">Equal totals</button>
     <button id="tides-reverse" type="button">A day in reverse</button>
   </div>
+  <nav id="tides-window" aria-label="Alderney sightseeing" hidden>
+    <strong>Which side has the best view?</strong>
+    <span>Preview the crossing in Ferry Window.</span>
+    <a id="tides-halifax" href="./ferrywindow/?from=halifax">From Halifax</a>
+    <a id="tides-alderney" href="./ferrywindow/?from=alderney">From Dartmouth</a>
+  </nav>
   <div class="cross-links">
     <details id="tides-details">
       <summary>Check the four counts</summary>

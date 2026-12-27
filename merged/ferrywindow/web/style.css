@@ -1,0 +1,220 @@
+:root {
+  --night: #082838;
+  --depth: #061f30;
+  --deck: #12394b;
+  --line: #3c6071;
+  --air: #c2dbe1;
+  --foam: #faf6df;
+  --turquoise: #8de5d8;
+  --sun: #ffbe51;
+  color-scheme: dark;
+  font: 16px/1.45 system-ui, sans-serif;
+  background: var(--night);
+  color: var(--foam);
+}
+* { box-sizing: border-box }
+body, p, h1, h2, fieldset, legend { margin: 0 }
+header, main, footer { width: min(1060px, 94%); margin: auto }
+header, footer, .mast, .selectors, .tracknames, article, .live, .timeRow, .cue {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+header, footer { padding-block: 1.1rem; font-size: .875rem }
+header { border-bottom: 1px solid var(--line) }
+header nav, .controls, .downloads, .arrows { display: flex; gap: .6rem }
+header nav { gap: 1.5rem }
+a { color: var(--turquoise); text-decoration-thickness: 1px; text-underline-offset: 3px }
+header a { color: var(--air); text-decoration: none; font-weight: 650 }
+a:hover { color: var(--sun); text-decoration: underline }
+:focus-visible, .choice input:focus-visible + span { outline: 3px solid #fe845c; outline-offset: 4px }
+.skip { position: fixed; top: -10rem; left: 1rem; padding: 1rem; background: var(--depth); z-index: 5 }
+.skip:focus { top: 1rem }
+.mast { padding-block: 1.5rem 1.6rem }
+.label { color: var(--turquoise); font-size: .74rem; letter-spacing: .15em; font-weight: 750; text-transform: uppercase }
+.label span { color: var(--sun) }
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -.035em; line-height: 1.05 }
+h1 { font-size: clamp(3rem, 6vw, 4.7rem); margin-top: .12em }
+h2 { font-size: 2rem }
+.about { width: 45%; color: var(--air) }
+.intro { font-size: 1.04rem }
+[data-coolcode-commitments] { margin-top: .35rem; font-size: .92rem }
+#crossing { background: var(--deck); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 .7rem 2rem #03111f33 }
+.selectors { padding: 1rem 1.45rem 1.1rem; align-items: flex-end }
+fieldset { border: none; padding: 0; min-width: 0; flex: 1 }
+legend, .tracknames, #status, .hint, #offlineStatus, #cueStatus { color: var(--air); font-size: .875rem }
+legend { margin-bottom: .4rem; padding: 0 }
+.choice { display: flex; gap: .3rem; border-radius: .8rem; padding: 3px; background: var(--depth) }
+.choice label { position: relative; flex: 1 }
+.choice label:nth-child(2):has([name=from]) { flex: 1.5 }
+.choice input { opacity: 0; width: 1px; height: 1px; position: absolute }
+.choice span, button {
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  color: var(--foam); font: inherit; font-size: .95rem; font-weight: 650;
+  min-height: 44px; border-radius: .62rem; gap: .25rem; border: 1px solid transparent;
+}
+.choice small { font-size: .9em; font-weight: 500 }
+.choice input:checked + span { color: var(--depth); background: var(--turquoise) }
+button { background: var(--deck); border-color: #6591a3; padding: .5rem 1rem }
+button.primary { background: var(--sun); color: var(--depth); border-color: var(--sun) }
+button:disabled { opacity: .45; cursor: default }
+button:not(:disabled):hover, .choice span:hover { border-color: var(--foam); box-shadow: inset 0 0 0 1px var(--foam) }
+button[aria-pressed=true] { background: var(--turquoise); color: var(--depth) }
+#demo::before { content: ""; display: block; width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid currentColor; }
+#demo[aria-pressed=true]::before { width: 4px; height: 13px; border: solid currentColor; border-width: 0 3px; margin-right: .32rem }
+#demo { min-height: 50px; min-width: 11rem }
+.panorama {
+  position: relative;
+  aspect-ratio: 1000/330;
+  background: #85cbd5 url('./skyline.svg') center / auto 100% no-repeat;
+  isolation: isolate;
+}
+#places { position: absolute; inset: 0 1% 33% 1%; display: flex }
+#places button {
+  padding: 0; background: transparent; flex: 1; min-width: 0; color: var(--depth);
+  position: relative; border: none; box-shadow: none; display: block;
+}
+#places svg { position: absolute; width: 100%; height: 73%; bottom: -.5%; left: 0 }
+#places button:focus-visible { outline-offset: -5px; outline-color: #983313 }
+#places button::before {
+  content: ""; position: absolute; height: 85%; width: 2px; top: 16%; left: 50%;
+  background: linear-gradient(#143c59 40%, transparent 90%); opacity: .35;
+}
+#places span {
+  position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
+  display: grid; place-items: center; width: 2.125rem; height: 2.125rem;
+  font-size: 1rem; border-radius: 50%; background: var(--foam);
+  border: 2px solid var(--depth); box-shadow: 0 3px 0 #172f4444;
+}
+#places button[aria-current=true] span, #places button:hover span {
+  background: var(--depth); color: var(--sun); border-color: var(--sun); box-shadow: 0 0 0 3px var(--depth)
+}
+#places button[aria-current=true]::before { width: 3px; background: var(--depth); opacity: 1 }
+#boat { width: 15%; aspect-ratio: 164/89; background: url('./ferry.svg') center / contain no-repeat; position: absolute; bottom: 3.5%; left: 2%; pointer-events: none }
+.track { padding: .65rem 1.5rem .4rem; background: #07536b }
+.tracknames { font-variant-numeric: tabular-nums; color: var(--foam) }
+.tracknames strong { flex: 1 }
+.tracknames strong:last-child { text-align: right }
+#progress {
+  width: 100%; cursor: pointer; margin: 0; height: 2rem; display: block;
+  background: linear-gradient(to right, var(--sun) var(--played), #c2e2df73 var(--played)) center / 100% 5px no-repeat;
+  appearance: none; accent-color: var(--sun);
+}
+#progress::-webkit-slider-thumb { appearance: none; width: 1.2rem; height: 1.2rem; background: var(--sun); border: 2px solid var(--night); border-radius: 50% }
+#progress::-moz-range-thumb { width: 1.2rem; height: 1.2rem; background: var(--sun); border: 2px solid var(--night); border-radius: 50% }
+article { min-height: 10rem; padding: 1.15rem 1.5rem; gap: 1.5rem }
+article > div:first-child { width: 32% }
+article .label { color: var(--sun) }
+article h2 { margin: .35rem 0 }
+article a { font-size: .825rem }
+#story { flex: 1; color: var(--air); font-size: .965rem }
+#tip { color: var(--foam); font-weight: 600; margin-bottom: .4rem }
+.arrows button { border-radius: 50%; width: 2.95rem; height: 2.95rem; font-size: 1.25rem; padding: 0 }
+.live { flex-wrap: wrap; padding: 1.5rem 0; gap: .65rem 1rem }
+.live h2 { font-size: 1.5rem; margin-bottom: .25rem }
+.live > div:first-child { max-width: 54%; color: var(--air); font-size: .94rem }
+.live h2, #tip, .extras h2, summary, #subtitleTrip { color: var(--foam) }
+#status { flex-basis: 100% }
+:empty:is(#status,#offlineStatus,#cueStatus) { display: none }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; border-block: 1px solid var(--line); padding: 2rem 0; color: var(--air) }
+.extras section { min-width: 0 }
+.extras h2 { margin: .3rem 0 .7rem }
+.extras p:not(.label), .also, ul { margin: .7rem 0 }
+.extras details { border-block-start: 1px solid var(--line) }
+summary { cursor: pointer; padding: .9rem 0; font-weight: 650 }
+#offline { margin-block: 1rem }
+.also { display: flex; flex-wrap: wrap; gap: .7rem 1rem; font-size: .9rem }
+#subtitleTrip { font-weight: 650 }
+.timeRow { flex-wrap: wrap; gap: .55rem; padding-block: .6rem .8rem }
+.timeRow label { flex-grow: 1 }
+.timeRow button { font-size: .825rem; padding-inline: .6rem }
+input[type=text] { width: 6.4rem; font: inherit; font-variant-numeric: tabular-nums; border-radius: .4rem; border: 1px solid #69909c; background: var(--depth); color: var(--foam); min-height: 44px; text-align: center }
+.cue { border-top: 1px solid var(--line); padding: .45rem 0; font-size: .9rem }
+.cue strong { color: var(--foam); display: block; font-size: 1rem }
+.cue small { font-size: .85rem }
+.downloads { margin-top: .75rem }
+#cueStatus, #offlineStatus, #status { color: #ffcf7d }
+@media(max-width: 890px) {
+  .choice small { display: none }
+  .choice label:nth-child(2):has([name=from]) { flex: 1 }
+  article { flex-wrap: wrap; gap: .8rem }
+  article > div:first-child { width: 70% }
+  #story { order: 2; flex: 1 1 100% }
+  .selectors { gap: .7rem; padding-inline: 1rem }
+  .live > div:first-child { max-width: 100% }
+  .extras { gap: 3% }
+}
+@media(max-width: 690px) {
+  header, footer { padding-block: .8rem; font-size: .8rem; gap: .3rem }
+  header nav { gap: .75rem }
+  .mast { display: block; padding: 1.1rem .15rem .9rem }
+  .mast .label { font-size: .66rem }
+  h1 { font-size: 2.65rem }
+  h2 { font-size: 1.7rem }
+  .about { width: 100%; margin-top: .4rem }
+  .intro { font-size: .93rem }
+  [data-coolcode-commitments] { margin-top: .15rem }
+  .selectors { flex-wrap: wrap; padding: .85rem; gap: .6rem }
+  .selectors fieldset { flex: 1 1 12rem }
+  legend { font-size: .8rem; margin-bottom: .22rem }
+  .choice span { font-size: .885rem; min-height: 39px }
+  #demo { width: 100%; min-height: 41px; font-size: .89rem }
+  .panorama { aspect-ratio: 1000/445 }
+  #places span { width: 1.65rem; height: 1.65rem; font-size: .84rem; top: 9% }
+  #places svg { height: 66% }
+  #boat { --width: 19%; width: 19%; bottom: 5% }
+  .track { padding: .55rem .9rem .25rem }
+  .tracknames { gap: .35rem; font-size: .8rem }
+  article { padding: 1rem .85rem }
+  article > div:first-child { flex: 1; width: auto }
+  article a { font-size: .8rem }
+  .arrows { gap: .35rem }
+  .arrows button { width: 2.75rem; height: 2.75rem }
+  .label { font-size: .66rem }
+  #story { font-size: .92rem }
+  .controls { gap: .4rem; flex-wrap: wrap }
+  .controls button { font-size: .895rem; padding-inline: .72rem }
+  .live { padding-block: 1.15rem }
+  .extras { display: block; padding-block: 1.15rem }
+  .extras section + section { margin-top: 1.6rem; padding-top: 1.25rem; border-top: 1px solid var(--line) }
+}
+@media(max-width: 445px) {
+  .timeRow { display: grid; grid-template-columns: 1fr auto auto; gap: .3rem }
+  .timeRow label { font-size: .87rem }
+  .timeRow small { display: block }
+  .timeRow input { width: 5.4rem }
+  .selectors { display: grid; grid-template-columns: 1fr 1fr; padding: .7rem .58rem; gap: .45rem }
+  .selectors legend { font-size: .738rem }
+  .choice { gap: .05rem; padding: 2px }
+  .choice span { font-size: .79rem }
+  #demo { grid-column: 1 / -1 }
+}
+@media(max-width: 358px) {
+  header nav { gap: .45rem }
+  .selectors { grid-template-columns: 1fr }
+  .tracknames { font-size: .735rem }
+  article h2 { font-size: 1.45rem }
+  .controls button { padding-inline: .48rem }
+}
+#boardings:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1rem; background: var(--deck); border-radius: .8rem; margin-top: 1rem;
+}
+#boardings h2 { font-size: 1.45rem; margin: .5rem 0 }
+#boardings p:not(.label) { font-size: .9rem; color: var(--air) }
+#counts-back { display: inline-block; padding-top: .55rem; font-weight: 650 }
+.counts-hours { display: flex; gap: 1rem; flex: 1 0 auto; max-width: 20rem }
+.counts-hours p { flex: 1; text-align: center; border-left: 2px solid var(--turquoise) }
+.counts-hours strong { display: block; font-size: 1.7rem; color: var(--sun); line-height: 1.2 }
+@media print {
+  :root { background: white; color-scheme: light }
+  * { color: #122e3e !important; box-shadow: none !important }
+  header nav, .selectors, .controls, #progress, .arrows, .extras button, .also, .skip, #status, #offlineStatus, #cueStatus { display: none }
+  .mast { padding-block: .8rem }
+  h1 { font-size: 2.6rem }
+  #crossing, .track { background: white }
+  .panorama { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  #places span { background: white !important }
+  .live { padding: .5rem 0 }
+  .extras { padding: 1rem 0 }
+  .cue, article, .panorama { break-inside: avoid }
+  input[type=text] { background: white; min-height: 0; border: none }
+}

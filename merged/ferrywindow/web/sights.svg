@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="windows" width="20" height="19" patternUnits="userSpaceOnUse">
+      <path d="M2 3h9v11H2z" fill="#143c55"/><path d="M3 4h3v7H3z" fill="#ffdf99"/>
+    </pattern>
+    <pattern id="glass" width="10" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0h10v8H0z" fill="#ffeac8"/><path d="M0 1h10v5H0z" fill="#39607b"/><path d="M0 1h1v5H0z" fill="#99bebf"/>
+    </pattern>
+    <pattern id="truss" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0l10 10M0 10L10 0" stroke="#315369" stroke-width="1.5"/></pattern>
+    <g id="tree"><path d="M0 0v-22" stroke="#102f48" stroke-width="5"/><circle cy="-29" r="18" fill="#0d4551"/><circle cy="-35" cx="-4" r="13" fill="#1a7770"/><path d="M-15-40q6-17 21-6l-14 2z" fill="#abbb76"/></g>
+    <path id="pine" d="M-8 0l5-12h-4l5-10h-3l5-15 5 15H2l5 10H3L8 0z" fill="#0d4052"/>
+    <g id="shed">
+      <path d="M0 0v-46l24-24 24 24v46" fill="#da583c"/><path d="M49-46h47v46H49z" fill="#983f40"/>
+      <path d="M24-71h52l23 25H48z" fill="#183449"/>
+      <path d="M-3-44l27-27 26 27" fill="none" stroke="#ffe2a3" stroke-width="4"/>
+      <path d="M5-42h38v38H5z" fill="url(#windows)"/><path d="M18-19h11V0H18z" fill="#f9c576"/><circle cx="24" cy="-49" r="5" fill="#f9c576"/>
+    </g>
+  </defs>
+  <symbol id="warehouses" viewBox="0 0 200 170">
+    <path d="M18 157v-50l18-20h30l18 20v50" fill="#ffbc71"/>
+    <path d="M12 109l23-25h40l16 25" fill="#17354b"/>
+    <use href="#shed" transform="translate(46 162) scale(1.06 1.25)"/>
+    <use href="#shed" transform="translate(105 162) scale(.92 .98)"/>
+    <path d="M3 154h194v9H3zM12 156v14m50-14v14m53-14v14m56-14v14" fill="#142e46" stroke="#142e46" stroke-width="5"/>
+    <path d="M3 154h194" stroke="#e29758" stroke-width="3"/>
+    <use href="#tree" x="20" y="156"/>
+  </symbol>
+  <symbol id="offices" viewBox="0 0 200 170">
+    <path d="M54 33v-9h37v15h19v118H23V42l19-9z" fill="#17344f"/>
+    <path d="M23 42h57v109H23zM94 14h69v132H94z" fill="url(#glass)"/>
+    <path d="M94 14l17-11h55l17 11v145h-20V14z" fill="#123650"/>
+    <path d="M20 41h62m9-27h76m-74 3v134m-68-107v108" fill="none" stroke="#ffddb0" stroke-width="4"/>
+    <path d="M8 155h190m-174 4v11m50-11v11m50-11v11m51-11v11" stroke="#102f48" stroke-width="9"/>
+    <path d="M6 148h191" stroke="#e99865" stroke-width="7"/>
+  </symbol>
+  <symbol id="dockyard" viewBox="0 0 200 170">
+    <path d="M145 134V66h11v68m-49-77h85v9h-85z" fill="#a44032"/>
+    <path d="M110 57l42-24 31 24m-31-24v33m-32 1v26" stroke="#9c433c" stroke-width="2" fill="none"/>
+    <path d="M32 149v-37h29v-13h38v13h31v10h30v30z" fill="#627f91"/>
+    <path d="M62 112l14-61 17 64m-30-42h32m-28 11h20M75 50V33" fill="none" stroke="#243a52" stroke-width="4"/>
+    <path d="M98 120l9-20 8 20m14 4l17-8M33 96v30" stroke="#1a3b50" stroke-width="4"/>
+    <circle cx="77" cy="48" r="7" fill="#f4dfc3"/>
+    <path d="M30 117h36m-59 22h121l65-14-15 35H19z" fill="#13384d" stroke="#173c50" stroke-width="3"/>
+    <path d="M13 145h114l62-14-6 13-61 7H17z" fill="#95afb5"/>
+    <path d="M23 162h154" stroke="#e67749" stroke-width="5"/>
+  </symbol>
+  <symbol id="bridge" viewBox="0 0 200 170">
+    <path d="M0 81Q29 65 46 14Q100 127 154 14Q171 65 200 81" fill="none" stroke="#133d49" stroke-width="4"/>
+    <path d="M18 64v42m12-58v58m32-63v63m14-46v46m14-37v37m10-35v35m10-37v37m14-46v46m14-63v63m34-58v58m12-40v40" stroke="#1d5960" stroke-width="2"/>
+    <path d="M46 10v156M154 10v156" stroke="#144a52" stroke-width="13"/>
+    <path d="M44 8v158M152 8v158" stroke="#528e79" stroke-width="5"/>
+    <path d="M0 104h200v12H0z" fill="url(#truss)" stroke="#16334c" stroke-width="3"/>
+    <path d="M32 150h28v18H32zM140 150h28v18h-28z" fill="#153147"/>
+    <path d="M0 102h200" stroke="#faba80" stroke-width="3"/>
+  </symbol>
+  <symbol id="market" viewBox="0 0 200 170">
+    <path d="M30 73l80-11 69 24v71H30z" fill="#af5641"/>
+    <path d="M25 75l85-13 74 23" fill="none" stroke="#14364c" stroke-width="6"/>
+    <path d="M4 112l39-32 45 32V159H4z" fill="#f4d093"/>
+    <path d="M2 113l41-35 45 35h105v46H87v-47" fill="#17445f" stroke="#12374d" stroke-width="5"/>
+    <path d="M11 115h68v42H11zM98 119h84v34H98z" fill="url(#windows)"/>
+    <path d="M0 160h198" stroke="#0b314b" stroke-width="12"/>
+    <use href="#tree" x="173" y="158"/>
+    <path d="M80 65V28" stroke="#15374a" stroke-width="3"/><path d="M81 28l27 9-27 8" fill="#e34530"/>
+  </symbol>
+  <symbol id="acadia" viewBox="0 0 200 170">
+    <path d="M44 141V29m100 110V52M34 60h21m76 12h26" stroke="#142c43" stroke-width="4"/>
+    <path d="M9 144L44 35l100 24 40 82M42 45l47 77 57-67" stroke="#193147" fill="none" stroke-width="1.4"/>
+    <path d="M24 140v-24h33V99h55v16h42v27z" fill="#fee2b0"/>
+    <path d="M77 99V59h17v40" fill="#db732c"/><path d="M75 58h21v10H75zM53 99h64v4H53z" fill="#16364e"/>
+    <path d="M57 106h46m-74 16h110" stroke="#143354" stroke-dasharray="7 4" stroke-width="6"/>
+    <path d="M5 135h147l45-8-17 34H22z" fill="#112e43"/><path d="M21 162h159" stroke="#ae3e35" stroke-width="6"/>
+    <path d="M30 147h136" stroke="#ffe3ae" stroke-dasharray="4 10" stroke-width="4"/>
+  </symbol>
+  <symbol id="georges" viewBox="0 0 200 170">
+    <path d="M4 160q90-122 194 0v8H4z" fill="#61844a"/>
+    <path d="M28 136q48-49 94-29q-44-6-94 29" fill="#debd69"/>
+    <path d="M54 113v-20h48v18" fill="#665344"/><path d="M52 93h53" stroke="#322d36" stroke-width="5"/>
+    <use href="#pine" x="115" y="114"/>
+    <path d="M144 136l7-68h17l6 68" fill="#fff8db"/>
+    <path d="M147 111l2-18h22l2 18" fill="#e3432f"/>
+    <path d="M145 73h28v5h-28zM149 49h20v23h-20z" fill="#193049"/>
+    <path d="M144 51l15-16 16 16" fill="#c63522"/><path d="M154 54h10v11h-10z" fill="#ffdc8a"/>
+    <path d="M0 160q69-48 144-28l56 28v9H0" fill="#174f4b"/>
+    <path d="M0 165l47-17 51 6 33-7 69 18" fill="#12354e"/>
+  </symbol>
+  <symbol id="mcnabs" viewBox="0 0 200 170">
+    <path d="M0 155l68-37 59-5 73 42v13H0" fill="#386c61"/>
+    <use href="#pine" x="32" y="145"/><use href="#pine" x="45" y="135"/><use href="#pine" x="59" y="139"/>
+    <use href="#pine" x="78" y="133"/><use href="#pine" x="95" y="127"/><use href="#pine" x="108" y="130"/>
+    <use href="#pine" x="122" y="132"/><use href="#pine" x="155" y="138"/><use href="#pine" x="170" y="147"/>
+    <path d="M0 156q54-45 101-21q45-21 99 21v12H0" fill="#0e4453"/>
+    <path d="M0 165l75-21 57 12 68 4v8H0" fill="#bb9b60"/>
+  </symbol>
+  <symbol id="cove" viewBox="0 0 200 170">
+    <path d="M21 146V76h44v-8h25v78m14 0V55h19V44h26v11h23v92" fill="url(#glass)"/>
+    <path d="M40 76v70m35-80v80m44-91v91m29-97v97" stroke="#913b33" stroke-width="11"/>
+    <path d="M11 130h175v24H11z" fill="#e8c589"/><path d="M8 133h176v22H8z" fill="url(#windows)"/>
+    <path d="M0 160h200" stroke="#173149" stroke-width="12"/>
+    <path d="M90 155l-38-2 38-66z" fill="#fff7d4"/><path d="M95 153l23-5-23-45" fill="#f19554"/><path d="M48 156h76l-15 11H58" fill="#932a29"/>
+  </symbol>
+  <symbol id="park" viewBox="0 0 200 170">
+    <use href="#tree" transform="translate(42 152) scale(2)"/><use href="#tree" transform="translate(84 149) scale(1.5)"/>
+    <use href="#tree" transform="translate(166 152) scale(1.85)"/>
+    <path d="M0 150q80-30 200 0v18H0" fill="#699155"/>
+    <path d="M88 122V65m36 65V89M66 103h68" stroke="#182e42" stroke-width="5"/><path d="M90 64l31 12-31 7M45 115h109l-24 28H67z" fill="#e7522c"/>
+    <path d="M53 121h95m-82 10h63" stroke="#ffd781" stroke-width="4"/>
+    <path d="M0 162h200" stroke="#173149" stroke-width="11"/>
+  </symbol>
+</svg>

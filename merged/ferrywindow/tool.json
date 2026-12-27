@@ -1,0 +1,28 @@
+{
+  "id": "ferrywindow",
+  "title": "Ferry Window",
+  "description": "Pick a side of the Alderney ferry to spot Halifax Harbour landmarks. Follow along offline or make subtitles for your crossing video.",
+  "category": "places",
+  "tags": [
+    "Halifax",
+    "Dartmouth",
+    "Alderney",
+    "ferry",
+    "Nova Scotia",
+    "landmarks",
+    "offline",
+    "video subtitles",
+    "harbour",
+    "GPS",
+    "SRT"
+  ],
+  "icon": "anchor",
+  "url": "/ferrywindow/",
+  "source": "https://github.com/jsdyer/ferrywindow",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Halifax Transit supplies the route endpoints and scheduled duration. Local museums, Parks Canada and waterfront groups document the sights."
+  }
+}

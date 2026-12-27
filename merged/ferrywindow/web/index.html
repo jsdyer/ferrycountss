@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-CA" data-theme="lagoon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#082838">
+  <title>What to See on the Halifax–Dartmouth Ferry · CoolCode</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to the crossing</a>
+  <header>
+    <a href="https://coolcode.ca/">← CoolCode.ca</a>
+    <nav aria-label="Page"><a href="#captions">Subtitles</a><a href="#sources">Sources</a><a href="{{SOURCE_URL}}">Code</a></nav>
+  </header>
+  <main id="main">
+    <div class="mast">
+      <div>
+        <p class="label">Halifax Harbour <span>•</span> Nova Scotia</p>
+        <h1>{{TITLE}}</h1>
+      </div>
+      <div class="about">
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript for the illustrated guide. From Halifax, look left for the two striped towers of Purdy’s Wharf and right towards Georges Island. The return trip swaps the views.</p></noscript>
+    <section id="crossing" aria-label="Illustrated crossing">
+      <div class="selectors">
+        <fieldset>
+          <legend>Leaving from</legend>
+          <div class="choice">
+            <label><input type="radio" name="from" value="halifax" checked><span>Halifax</span></label>
+            <label><input type="radio" name="from" value="alderney"><span>Alderney <small>· Dartmouth</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Facing the destination</legend>
+          <div class="choice">
+            <label><input type="radio" name="side" value="left" checked><span>← Left</span></label>
+            <label><input type="radio" name="side" value="right"><span>Right →</span></label>
+          </div>
+        </fieldset>
+        <button id="demo" class="primary" type="button">Preview</button>
+      </div>
+      <div class="panorama" id="panorama" role="group" aria-label="Select a numbered sight in this illustrated sequence">
+        <div id="places"></div>
+        <div id="boat" aria-hidden="true"></div>
+      </div>
+      <div class="track">
+        <div class="tracknames">
+          <strong id="start">Halifax</strong>
+          <label for="progress"><span id="mode">Preview</span> · <b id="percent">0%</b></label>
+          <strong id="end">Alderney</strong>
+        </div>
+        <input type="range" id="progress" min="0" max="1000" step="1" value="0" aria-label="Crossing progress">
+      </div>
+      <article aria-labelledby="sight">
+        <div>
+          <div id="counter" class="label"></div>
+          <h2 id="sight" aria-live="polite"></h2>
+          <a id="source" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <div id="story">
+          <p id="tip"></p>
+          <p id="fact"></p>
+        </div>
+        <div class="arrows">
+          <button id="prev" aria-label="Previous sight" type="button">←</button>
+          <button id="next" aria-label="Next sight" type="button">→</button>
+        </div>
+      </article>
+    </section>
+    <section id="boardings" aria-label="Historical Alderney boardings" hidden>
+      <div>
+        <p class="label" id="counts-day"></p>
+        <h2 id="counts-heading"></h2>
+        <p>Recorded across each full hour. Individual sailings can be missing.</p>
+        <a id="counts-back" href="../">Compare both directions</a>
+      </div>
+      <div class="counts-hours" aria-live="polite">
+        <p>8 a.m.<strong id="counts-am"></strong></p>
+        <p>4 p.m.<strong id="counts-pm"></strong></p>
+      </div>
+    </section>
+    <script type="application/json" id="alderney-days">{}</script>
+    <section class="live" aria-labelledby="liveheading">
+      <div>
+        <h2 id="liveheading">On the ferry?</h2>
+        <p>Start the clock as you leave, drag the slider or let your phone estimate progress. Your location stays in this tab.</p>
+      </div>
+      <div class="controls">
+        <button id="clock" type="button">Start clock</button>
+        <button id="gps" type="button">Use GPS</button>
+        <button id="reset" type="button">Restart</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <div class="extras">
+      <section aria-labelledby="captionheading" id="captions">
+        <p class="label">For your video</p>
+        <h2 id="captionheading">Make subtitles</h2>
+        <p id="subtitleTrip"></p>
+        <p>Enter the length of a full crossing video. Adjust the suggested times to match what you filmed. Changing the length resets the cue times for every view. No video upload is needed.</p>
+        <div class="timeRow">
+          <label for="duration">Video length <small>(mm:ss)</small></label>
+          <input id="duration" type="text" maxlength="8" autocomplete="off" spellcheck="false">
+          <button id="retime" type="button">Reset times</button>
+        </div>
+        <div id="cues"></div>
+        <p id="cueStatus" role="status"></p>
+        <div class="downloads"><button class="primary" data-format="srt">Save .srt</button><button data-format="vtt">Save .vtt</button></div>
+        <p class="hint">Load the file as a subtitle track in your video player or editor. Each cue lasts up to seven seconds.</p>
+      </section>
+      <section id="guide" aria-labelledby="guideheading">
+        <p class="label">Field notes</p>
+        <h2 id="guideheading">Before you board</h2>
+        <p>Save this guide while you have a connection. Reopen this page in the same browser. External links still need a connection.</p>
+        <button type="button" id="offline">Save for offline use</button>
+        <p role="status" id="offlineStatus"></p>
+        <details>
+          <summary>How to read the view</summary>
+          <p>The picture arranges sights in suggested viewing order. Tap a number to skip ahead. Look towards either end as well as straight out of your window. Fog, piers and turns near the docks can change what you see.</p>
+          <p id="timing"></p>
+          <p id="gpsInfo"></p>
+          <p>This independent sightseeing guide is for passengers. Use official sources for navigation, boarding and service decisions.</p>
+        </details>
+        <details id="sources">
+          <summary>Sources and route data</summary>
+          <p id="review"></p>
+          <p>Contains information from Halifax Regional Municipality under the <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>. See the <a href="https://www.halifax.ca/transportation/halifax-transit/ferry-service/alderney-ferry-schedule">Alderney schedule</a> and <a href="https://gtfs.halifax.ca/static/google_transit.zip">Halifax Transit timetable (ZIP)</a>.</p>
+          <ul id="links"></ul>
+        </details>
+        <details>
+          <summary>Privacy and offline storage</summary>
+          <p>Ferry Window requests location only when you choose Use GPS. It keeps no coordinates or trip log. Your browser or device may use a network service to find you. Stop GPS or hide this tab to end the watch.</p>
+          <p>Changing windows preserves any timing edits for that view until you reload. Saving offline stores only the public guide files. Your browser may clear these files to free space.</p>
+          <p>CoolCode counts aggregate visits. You can use the guide without an account.</p>
+        </details>
+        <nav aria-label="Related CoolCode tools" class="also">
+          <a href="https://coolcode.ca/halifaxnext/">Ferry departures</a>
+          <a href="https://coolcode.ca/halifaxtimelens/">Historical harbour photos</a>
+          <a href="https://coolcode.ca/ferryrecord/">Ferry records</a>
+        </nav>
+      </section>
+    </div>
+    <!-- common-use-links -->
+  </main>
+  <footer><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span> {{ISSUE_LINK}}</footer>
+</body>
+</html>

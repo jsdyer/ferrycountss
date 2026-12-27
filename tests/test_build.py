@@ -14,7 +14,7 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
-        shutil.copytree(ROOT / "merged/seabusclock", self.root / "merged/seabusclock",
+        shutil.copytree(ROOT / "merged", self.root / "merged",
                         ignore=shutil.ignore_patterns("dist", "browser-checks", "__pycache__"))
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
@@ -55,6 +55,21 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "passenger profile disagrees"):
             build(self.root)
         self.assertEqual((clock / "data/seabus-status.json").read_bytes(), before)
+
+    def test_guide_shares_all_and_only_paired_alderney_days(self):
+        build(self.root)
+        output = self.root / "dist"
+        guide = output / "ferrywindow"
+        html = (guide / "index.html").read_text()
+        self.assertIn('rel="canonical" href="https://coolcode.ca/ferrycountss/ferrywindow/"', html)
+        self.assertIn('data-tool-id="ferrywindow"', html)
+        self.assertEqual(html.count("/assets/tool-metrics.js"), 1)
+        self.assertIn("jsdyer/ferrycountss/tree/main/merged/ferrywindow", html)
+        expected = {day: list(map(sum, groups)) for day, *groups in
+                    json.loads((output / "data/tides.json").read_text())["routes"]["alderney"] if all(groups)}
+        self.assertEqual(json.loads(html.split('id="alderney-days">')[1].split("</script>")[0]), expected)
+        self.assertEqual(expected["2026-11-30"], [239, 49, 62, 226])
+        self.assertNotIn("__ASSET_VERSION__", (guide / "offline.js").read_text())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

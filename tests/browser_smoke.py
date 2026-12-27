@@ -148,6 +148,35 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.select_option("#harbour","halifax")
                 assert page.locator("#halifax-area").is_visible()
+                for width in (320, 1240):
+                    page.set_viewport_size({"width": width, "height": 810})
+                    base = f"http://127.0.0.1:{server.server_port}/ferrycountss/"
+                    page.goto(base)
+                    page.wait_for_selector("#tides-result:not(:empty)")
+                    assert not page.locator("#tides-window").is_visible()
+                    page.select_option("#tides-route", "alderney")
+                    page.click("#tides-alderney")
+                    page.wait_for_selector("#boardings")
+                    assert page.inner_text("#start") == "Alderney"
+                    assert page.inner_text("#counts-am") == "239"
+                    assert page.inner_text("#counts-pm") == "62"
+                    page.click("input[value=halifax] + span")
+                    assert page.inner_text("#counts-am") == "49"
+                    assert page.inner_text("#counts-pm") == "226"
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.click("#counts-back")
+                    page.wait_for_selector("#tides-result:not(:empty)")
+                    assert page.input_value("#tides-day") == "2026-11-30"
+                    page.select_option("#tides-day", index=0)
+                    date = page.input_value("#tides-day")
+                    page.click("#tides-halifax")
+                    page.wait_for_selector("#boardings")
+                    assert page.inner_text("#start") == "Halifax"
+                    page.click("#counts-home")
+                    page.wait_for_selector("#tides-result:not(:empty)")
+                    assert page.input_value("#tides-route") == "alderney"
+                    assert page.input_value("#tides-day") == date
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, return trip, 24 hours, table, share links, CSV and mobile layout")

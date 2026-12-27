@@ -1,7 +1,7 @@
 {
   "id": "ferrycountss",
   "title": "Ferry Counts",
-  "description": "Compare hourly passenger patterns on Halifax ferries and Vancouver’s SeaBus, then check scheduled SeaBus crossings and gaps between sailings.",
+  "description": "Compare Halifax and Vancouver ferry crowds by hour. Pick an Alderney ferry window for the sights or check SeaBus sailing times.",
   "category": "places",
   "tags": [
     "Halifax",
@@ -20,7 +20,15 @@
     "timetable",
     "Waterfront",
     "Lonsdale Quay",
-    "North Vancouver"
+    "North Vancouver",
+    "Ferry Window",
+    "Dartmouth",
+    "landmarks",
+    "offline",
+    "video subtitles",
+    "harbour",
+    "GPS",
+    "SRT"
   ],
   "icon": "route",
   "url": "/ferrycountss/",
@@ -29,7 +37,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Halifax Transit supplies dated boarding counts. TransLink publishes seasonal SeaBus averages and a separate timetable for both directions.",
+    "detail": "Halifax Transit reports boardings and crossing times. Local archives document harbour sights. TransLink publishes SeaBus averages and schedules.",
     "cadence": "Weekly Halifax · Monthly SeaBus passenger profiles · Daily SeaBus timetable",
     "probes": [
       {
