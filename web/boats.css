@@ -1,0 +1,168 @@
+/* The finder supplies the compact name and home link on CoolCode. */
+[hidden] { display:none !important }
+body:has(cc-finder) > header { display:none }
+body:has(cc-finder) #boats { margin-top:.55rem }
+#boats {
+  --inbound:#006377;
+  --outbound:#a63812;
+  --sun:#ffd078;
+  background:var(--ink);
+  color:#fffdf0;
+  border-radius:1rem;
+  margin:0 0 .8rem;
+  padding:clamp(.8rem,2.5vw,1.8rem);
+  font-variant-numeric:tabular-nums;
+  line-height:1.32;
+}
+.boat-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:1rem clamp(1.3rem,3vw,2rem);
+  align-items:center;
+}
+.boat-heading { align-self:end }
+#boat-date { color:#8ee2df; letter-spacing:.06em; font-size:clamp(.73rem,1.4vw,.9rem) }
+#boat-question {
+  text-wrap:balance;
+  margin:.28em 0;
+  font-size:clamp(2rem,3.7vw,3rem);
+  line-height:1.04;
+  letter-spacing:-.052em;
+  font-weight:820;
+  color:white;
+}
+#boat-prompt,#boat-result { margin:0; font-size:clamp(1rem,1.7vw,1.2rem); font-weight:660; color:var(--sun) }
+#boat-question:focus,#boat-result:focus { outline:0 }
+.boat-picture {
+  grid-column:2;
+  grid-row:1/3;
+  overflow:hidden;
+  background:#fff9eb;
+  border-radius:.72rem;
+}
+.boat-picture svg { display:block; width:100%; height:auto }
+.boat-picture path.empty-seat { opacity:0 }
+.boat-labels {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  color:var(--inbound);
+  font-weight:740;
+  text-align:center;
+  font-size:clamp(.84rem,1.6vw,1.2rem);
+}
+.boat-labels > span { background:#d7f1ef; padding:.65rem .1rem }
+.boat-labels > span + span { background:#ffe5c5; color:var(--outbound) }
+.boat-labels strong { display:block; font-size:clamp(2.2rem,4.5vw,3.6rem); line-height:1; font-weight:830; letter-spacing:-.035em }
+#boat-guess,#boat-replay { align-self:start }
+#boat-guess label { color:#d6eeed; font-size:clamp(.84rem,1.45vw,1.04rem) }
+#boat-slide {
+  display:block;
+  appearance:none;
+  cursor:ew-resize;
+  background:transparent;
+  width:100%;
+  height:44px;
+  padding:0;
+  margin:.1rem 0 .35rem;
+  --rail:linear-gradient(to right,#4cd3d4 var(--amount),#ff9059 var(--amount));
+}
+#boat-slide::-webkit-slider-runnable-track { border-radius:10px; height:13px; background:var(--rail) }
+#boat-slide::-moz-range-track { border-radius:10px; height:13px; background:var(--rail) }
+#boat-slide::-webkit-slider-thumb {
+  appearance:none;
+  margin-top:-9px;
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  border:3px solid var(--ink);
+  box-shadow:0 0 0 2px white;
+  background:#fff6db;
+}
+#boat-slide::-moz-range-thumb {
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  border:3px solid var(--ink);
+  box-shadow:0 0 0 2px white;
+  background:#fff6db;
+}
+#boats :is(button,a,input,select,summary):focus-visible { outline:3px solid #fff9a1; outline-offset:3px }
+#boats button { min-height:44px; padding:.55rem .8rem; border-radius:.52rem; font-weight:730; line-height:1.2 }
+#boat-picks,#boat-exact { display:grid; gap:clamp(.38rem,.9vw,.65rem) }
+#boat-picks { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#boat-exact { grid-template-columns:minmax(0,1fr) auto }
+#boat-picks button,#boat-check,#boat-next,.boat-filters button {
+  background:var(--sun);
+  color:var(--ink);
+  border:0;
+  border-bottom:.24rem solid #ce812a;
+}
+#boat-picks button { font-size:clamp(1.22rem,2.45vw,1.75rem); font-weight:830; padding:.5rem .2rem }
+#boat-picks button:hover,#boat-check:hover,#boat-next:hover,.boat-filters button:hover {
+  background:#fff7da;
+  border-color:#8cdcd8;
+}
+#boat-bars { display:grid; gap:.45rem }
+#boat-bars button {
+  display:grid;
+  grid-template-columns:3.7em 2.65em minmax(0,1fr) 2.65em;
+  gap:.55rem;
+  align-items:center;
+  font-size:clamp(.9rem,1.6vw,1.16rem);
+  background:#f5f9ee;
+  border:3px solid transparent;
+  padding:.45rem .35rem;
+}
+#boat-bars [aria-pressed=true] { border-color:var(--sun); background:#fff3d2 }
+#boat-bars button:hover { border-color:#66d1ca }
+#boat-bars strong { text-align:left; letter-spacing:-.025em }
+#boat-bars button > span:first-of-type { color:var(--inbound); text-align:right }
+#boat-bars button > span:last-child { text-align:left; color:var(--outbound) }
+.boat-rail { display:block; background:var(--outbound); border-radius:.28rem; overflow:hidden }
+.boat-rail span { display:block; height:1em; background:var(--inbound) }
+.boat-rail.no-boardings,.boat-rail.no-boardings span { background:#bccece }
+#boat-takeaway { color:#d4e8ec; font-weight:520; margin:.6rem 0 0 }
+.boat-controls { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; padding-top:1.1rem }
+#boat-again,#boat-copy,#boat-reset { background:#204a5e; border:1px solid #7999a4; color:white }
+#boat-again:hover,#boat-copy:hover,#boat-reset:hover { background:#2f6371 }
+#boats a,#boats summary { color:#c6f5ee; font-weight:670 }
+#boat-open { padding:.75rem .2rem; margin-left:auto }
+#boat-choose { margin: .5rem 0 0; color:#d4e8ec }
+#boat-choose summary { min-height:44px; padding:.7rem 0; background:none; width:fit-content }
+.boat-filters { display:flex; flex-wrap:wrap; align-items:flex-end; gap:1rem }
+.boat-filters label { font-size:.94rem }
+#boats:not([hidden]) ~ .poster { padding:1rem; border-bottom:.24rem solid var(--ink); margin-top:.6rem }
+#boats:not([hidden]) ~ .poster h1 { font-size:clamp(1.7rem,3.6vw,2.55rem); letter-spacing:-.045em }
+#boats:not([hidden]) ~ .poster::after,
+#boats:not([hidden]) ~ .poster::before { display:none }
+#boats:not([hidden]) ~ .poster { background:#d3eeee }
+#boats:not([hidden]) ~ .poster .title { max-width:none }
+#boats:not([hidden]) ~ .poster .intro { max-width:none; margin:.2rem 0 .75rem }
+@media (prefers-reduced-motion:no-preference) {
+  .boat-picture path { transition:opacity .17s }
+  #boat-picks button:active { transform:translateY(2px) }
+}
+@media (max-width:770px) {
+  .boat-grid { display:flex; flex-direction:column; align-items:stretch; gap:.8rem }
+  .boat-heading,#boat-replay,#boat-guess { align-self:stretch }
+  #boat-question { font-size:clamp(1.65rem,6.6vw,2.45rem) }
+  .boat-picture { max-width:480px; align-self:center; width:100% }
+  .boat-labels > span { padding:.34rem .1rem .4rem }
+  .boat-labels strong { font-size:clamp(1.85rem,7.6vw,2.6rem) }
+  #boat-bars button { gap:.28rem; padding:.35rem; font-size:clamp(.86rem,3.6vw,1.06rem) }
+  #boat-guess label { display:block; text-align:center }
+  #boat-slide { margin:0 0 .2rem }
+  .boat-controls { gap:.4rem; padding-top:.8rem }
+  #boats .boat-controls button,#boat-open,#boat-choose summary,#boat-takeaway { font-size:.9rem }
+  #boats .boat-controls button { padding:.5rem .64rem }
+  #boat-open { margin-left:0 }
+  #boat-choose { margin-top:.15rem }
+}
+@media (max-width:374px) {
+  #boats { padding:.75rem .65rem }
+  #boat-bars button { gap:.15rem }
+  #boats .boat-controls button,#boat-open { padding:.45rem .38rem; font-size:.84rem }
+  #boat-slide { margin-bottom:.15rem }
+  #boat-result { font-size:.91rem }
+  #boat-date { letter-spacing:.035em }
+}

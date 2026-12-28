@@ -3,7 +3,7 @@
 [Open Ferry Counts](https://coolcode.ca/ferrycountss/) to compare historical passenger boardings on the Halifax–Alderney and Halifax–Woodside ferries in either direction.
 
 <!-- coolcode:guide -->
-On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit.
+Split the afternoon crowd between two ferries. Tap a guess or use the slider, then switch hours to see which way people travelled. Try another day, or open the four Halifax Transit counts behind the answer. The game includes 505 weekday comparisons across Woodside and Alderney.
 The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates.
 Choose Alderney and try **From Halifax** or **From Dartmouth** to see the harbour through a ferry window. Switch sides to spot Georges Island and compare the morning and afternoon boardings for that direction.
 <!-- /coolcode:guide -->
@@ -19,6 +19,14 @@ The build derives the guide’s figures from the same four groups of counts used
 For offline use, open the new guide URL while online and choose **Save for offline use**. The guide saves its own files only. GPS is optional and coordinates, caption times and video stay on your device. See [Ferry Window sources, instructions and customization](merged/ferrywindow/README.md).
 
 The parent build publishes both Ferry Window and SeaBus Clock. The guide’s original source and tests live in `merged/ferrywindow/` from `jsdyer/ferrywindow` commit `7542d77`. See the combined entry points in `scripts/build.py` and `tests/browser_smoke.py`.
+
+## Split the crowd
+
+[Play Woodside](https://coolcode.ca/ferrycountss/#boats=woodside&view=play) or [inspect the answer](https://coolcode.ca/ferrycountss/#boats=woodside&view=answer). The question covers all reported boardings in the local 4 p.m. hour. Pick a suggested number to reveal the split, or move the slider with a finger or arrow keys and confirm the guess. Select the morning hour to compare. Each figure on deck stands for roughly 5% of that hour’s boardings, rounded to the nearest figure. The counts below the boats are exact. This illustration compares the two directions across all sailings in that hour. It does not show vessel capacity.
+
+**Another day** starts with contrasting examples including the two equal totals on Woodside and a day with the reverse pattern. **Pick a weekday** opens any of the 249 Woodside or 256 Alderney comparisons. Both views use the same fixed [Halifax Transit edition](web/data/tides.json) embedded in the offline build. A choice requires a value in each direction at both hours and at least two afternoon boardings to allow three different guesses. No complete weekday fails this last check in this edition.
+
+**Copy challenge** and **Copy result** share the selected route, day, view and highlighted hour in the URL fragment. Your guesses stay on the page. **See the counts** opens the ordinary comparison with its source links.
 
 ## Which way did the crowd go?
 

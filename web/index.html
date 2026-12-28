@@ -1,4 +1,6 @@
 <!doctype html><html lang="en-CA" data-tool="{{TOOL_ID}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halifax and Vancouver Ferry Passenger Counts · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./quay.css">
+<link rel="stylesheet" href="./boats.css">
+<script type="module" src="./boats.mjs"></script>
 <link rel="stylesheet" href="./tides.css"><script type="module" src="./tides.mjs"></script>
 <script type="module" src="./clock-preview.mjs"></script>
 <script type="module" src="./app.mjs?v=harbour"></script><script type="module" src="./select-harbour.mjs?v=harbour"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
@@ -8,6 +10,114 @@
 </head><body data-tool-id="ferrycountss">
 <header><div class="wrap"><a href="https://coolcode.ca/#places">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Data &amp; guide</a></div></header>
 <main class="wrap">
+<script type="application/json" id="boat-archive"><!--boat-archive--></script>
+<section id="boats" aria-labelledby="boat-question" hidden>
+  <div class="boat-grid">
+    <div class="boat-heading">
+      <p class="kicker" id="boat-date"></p>
+      <h2 id="boat-question" tabindex="-1"></h2>
+      <p id="boat-prompt"></p>
+      <div id="boat-result" role="status" tabindex="-1" hidden></div>
+    </div>
+    <div class="boat-picture">
+      <svg viewBox="0 0 600 226" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="harbour-sky" x2="0" y2="1">
+            <stop stop-color="#8acfe2"/><stop offset=".54" stop-color="#ffebbe"/><stop offset="1" stop-color="#ffc471"/>
+          </linearGradient>
+          <linearGradient id="harbour-water" x2="0" y2="1">
+            <stop stop-color="#4db9c5"/><stop offset="1" stop-color="#056678"/>
+          </linearGradient>
+          <pattern id="office-windows" width="9" height="11" patternUnits="userSpaceOnUse">
+            <rect width="9" height="11" fill="#366b81"/><rect x="2" y="2" width="5" height="6" fill="#90c6c9"/>
+          </pattern>
+          <g id="commuter-boat" stroke="#082e41" stroke-width="3" stroke-linejoin="round">
+            <path d="M83 39V10m-12 11h25M164 38V4m-5 0h10" fill="none"/>
+            <path d="M165 6l26 6-26 6" fill="currentColor" stroke-width="2"/>
+            <path d="M52 70V42h16l6 28" fill="currentColor"/>
+            <path d="M50 44h20" stroke-width="6"/>
+            <path d="M85 70l8-13-6-22h91l-6 22 9 13" fill="#fff9e3"/>
+            <path d="M82 36h101l-6-6H89z" fill="#0a4055"/>
+            <path d="M94 41h77l-3 11H97z" fill="#458298"/>
+            <path d="M113 40v12m20-12v12m19-12v12M94 60h78M27 56h56M25 56v12m16-12v12m33-12v12m107-12h28v12m-14-12v12" fill="none" stroke-width="2"/>
+            <path d="M25 67h185l12 49H20z" fill="#fff9e7"/>
+            <path d="M19 70h198" stroke="currentColor" stroke-width="7"/>
+            <path d="M25 83h184l5 23H22z" fill="#c6e7e2" stroke-width="2"/>
+            <path d="M21 109h199v10H21z" fill="currentColor"/>
+            <path d="M6 112l28 5h155l50-8-21 27H29z" fill="#103b50"/>
+            <path d="M22 123l19 2h148l42-6" fill="none" stroke="#ffc24d" stroke-width="4"/>
+            <path d="M12 112v-8h9m200 0h14v5" fill="none"/>
+            <circle cx="48" cy="126" r="6" fill="#37657a"/><circle cx="198" cy="124" r="6" fill="#37657a"/>
+            <g fill="none" stroke="#072e42" stroke-width="6">
+              <path d="M230 127q-6 8-30 9M9 138h41"/>
+            </g>
+            <path d="M-10 140q22-3 38-1l18 1h146q25-1 34-10l14-2-11 7 18 4 11 4H4Z" fill="#e4ffef" stroke="none"/>
+            <circle cx="151" cy="69" r="7" fill="#fffef4" stroke="#b9391c" stroke-width="5"/>
+          </g>
+        </defs>
+        <rect width="600" height="153" fill="url(#harbour-sky)"/>
+        <circle cx="307" cy="84" r="37" fill="#fff5b9"/>
+        <path fill="#fcf9e7" opacity=".8" d="M128 42h103q-9-11-26-8-1-17-23-18-18 1-23 18-20-5-31 8ZM372 62h75q-8-10-20-6-4-14-15-15-14-1-19 11-14-1-21 10Z"/>
+        <path d="M233 52q10 1 13 6 4-8 14-9m83-16q13 0 18 6 4-9 15-10m-42 26q8 0 12 5 2-7 10-8" stroke="#1f5363" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M0 128V94L69 84l68-13 60 22 69 1 35 10 55 4 66-15 49 2 78-23 51-2v83H0Z" fill="#80aba9"/>
+        <path d="M0 129V24h33v48h28V49h28v57h26V61h23v52h24V97h35v34ZM225 119V95h14V77h10v21h14v29Z" fill="url(#office-windows)"/>
+        <path d="M0 129V61h14v30h23V58h16v42h21V79h23v38h8V89h23v20h13v10h74v-8h31v10h57v13H0Z" fill="#164459"/>
+        <path d="M367 127l57-17 45-3 47-16 49 7 35-17v56H367Z" fill="#266c69"/>
+        <path d="M488 103l-9-32h4l-6-15h5l6-22 8 22h5l-6 15h5l-10 31M586 99V62h-14l9-20h-5l12-28 12 28h-5l5 19v39" fill="#224d4a"/>
+        <path d="M521 100V75l16-13 17 13v26m2 0V87l10-10 12 10v15" fill="#fff3ca"/>
+        <path d="M517 76l20-16 20 16m-5 10 14-11 15 12" fill="none" stroke="#ae472d" stroke-width="6"/>
+        <path d="M530 97V83h11v14m29 4v-9h4v9" fill="#20576a"/>
+        <rect y="131" width="600" height="95" fill="url(#harbour-water)"/>
+        <path d="M0 133h170m256 1h174m-58 48h44m-312 23h40M10 214h128m45-8h50m218 7h83M23 179h38" stroke="#95e2db" stroke-width="3"/>
+        <path d="M276 138h52m-34 9h39m-52 7h25m-33 22h65m-53 8h35m-25 8h30m-15 20h16" stroke="#ffdd92" stroke-width="4"/>
+        <g transform="translate(275 51) scale(-1 1)">
+          <use href="#commuter-boat" color="#008f9f"/>
+          <g id="boat-in" transform="translate(26 0)"/>
+        </g>
+        <g transform="translate(325 51)">
+          <use href="#commuter-boat" color="#ed6934"/>
+          <g id="boat-out" transform="translate(26 0)"/>
+        </g>
+      </svg>
+      <div class="boat-labels">
+        <span>← To Halifax <strong id="boat-left"></strong></span>
+        <span><span id="boat-other"></span> → <strong id="boat-right"></strong></span>
+      </div>
+    </div>
+    <div id="boat-guess">
+      <label for="boat-slide">Drag to split the crowd or tap a guess</label>
+      <input id="boat-slide" type="range" min="0" step="1" aria-label="Boardings heading to Halifax at 4 p.m." />
+      <div id="boat-picks" role="group" aria-label="Guess how many headed to Halifax"></div>
+      <div id="boat-exact" hidden>
+        <button type="button" id="boat-check">Check my split</button>
+        <button type="button" id="boat-reset">Reset</button>
+      </div>
+    </div>
+    <div id="boat-replay" hidden>
+      <div id="boat-bars" role="group" aria-label="Compare directions by hour"></div>
+      <p id="boat-takeaway"></p>
+    </div>
+  </div>
+  <div class="boat-controls">
+    <button type="button" id="boat-next" hidden>Another day →</button>
+    <button type="button" id="boat-again" hidden>Try again</button>
+    <a id="boat-open">See the counts ↓</a>
+    <button type="button" id="boat-copy">Copy challenge</button>
+  </div>
+  <details id="boat-choose">
+    <summary>Pick a weekday</summary>
+    <div class="boat-filters">
+      <label>Ferry route<select id="boat-route"></select></label>
+      <label>Day in Halifax<select id="boat-day"></select></label>
+      <button type="button" id="boat-play">Play this day</button>
+    </div>
+    <p id="boat-source"></p>
+    <p>Reported boardings across each hour. The people drawn on deck show approximate shares. They do not measure vessel capacity.</p>
+    <a href="{{SOURCE_URL}}#readme">Data &amp; guide</a> · <a href="./data/tides.json" download>Saved counts (JSON)</a> · <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>
+  </details>
+</section>
+<div data-coolcode-header></div>
+
 <section class="poster" aria-labelledby="cover">
   <div class="title">
     <p class="kicker">Canada · Passenger archive</p>
@@ -59,6 +169,7 @@
       <p>Fixed comparison from December 1, 2025 to November 30, 2026. We retrieved the records December 25, 2026 UTC. The hourly explorer below updates separately.</p>
       <p>Halifax Regional Municipality · <a id="tides-source">Check this day at Halifax Transit</a> · <a href="./data/tides.json" download>Saved counts (JSON)</a> · <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a></p>
     </details>
+    <a id="tides-play">Guess this day’s split</a>
     <a id="tides-link">Link to this day</a>
   </div>
 </section>

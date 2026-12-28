@@ -1,3 +1,4 @@
+import { boatHash } from "./boat-model.mjs";
 import { routes, selection, nextMatching, href, sourceLink } from "./tides-model.mjs";
 
 const get = id => document.getElementById("tides-"+id);
@@ -35,6 +36,7 @@ function mount(archive) {
       get(id).disabled = next<0 || (next===index && !totals);
     }
     get("link").href = href(route,day.date,totals);
+    get("play").href = "./"+boatHash({...day,route}, false);
     get("window").hidden = route !== "alderney";
     if (route === "alderney") {
       for (const from of ["halifax","alderney"]) {
@@ -113,9 +115,13 @@ function mount(archive) {
 }
 
 try {
-  const response = await fetch("./data/tides.json");
-  if (!response.ok) throw Error("Missing ferry comparison");
-  mount(await response.json());
+  const embedded = document.getElementById("boat-archive")?.textContent;
+  if (embedded?.startsWith("{")) mount(JSON.parse(embedded));
+  else {
+    const response = await fetch("./data/tides.json");
+    if (!response.ok) throw Error("Missing ferry comparison");
+    mount(await response.json());
+  }
 } catch {
   panel.replaceChildren(node("p",null,"The two-hour comparison could not load. Try the full hourly explorer below."));
   panel.hidden=false;

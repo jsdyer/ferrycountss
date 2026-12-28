@@ -63,6 +63,11 @@ def build(root=ROOT):
             page = page.replace(placeholder, escape(tool[key], quote=True))
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        if "<!--boat-archive-->" in page:
+            # One offline snapshot feeds both the game and the four source counts.
+            archive = json.loads((stage / "data/tides.json").read_text(encoding="utf-8"))
+            raw = json.dumps(archive, separators=(",", ":"), allow_nan=False)
+            page = page.replace("<!--boat-archive-->", raw.replace("<", r"\u003c"))
         index.write_text(page, encoding="utf-8")
         if tool["id"] == "ferrycountss":
             from merged.seabusclock.scripts.build import stage_clock

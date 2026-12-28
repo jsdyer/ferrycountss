@@ -29,7 +29,47 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/ferrycountss/")
+                home = f"http://127.0.0.1:{server.server_port}/ferrycountss/"
+                page.set_viewport_size({"width": 320, "height": 568})
+                page.goto(home)
+                page.locator("#boat-picks button").first.wait_for()
+                assert page.locator("#boat-picks button").all_text_contents() == ["61", "195", "326"]
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert page.evaluate("document.querySelector('#boat-picks').getBoundingClientRect().bottom <= innerHeight")
+                page.screenshot(path=str(screenshots / "guess.png"))
+                page.locator("#boat-picks button").first.click()
+                assert "Exactly right!" in page.inner_text("#boat-takeaway")
+                assert "61 to Halifax" in page.inner_text("#boat-result")
+                assert page.url == home + "#boats=woodside&view=answer"
+                page.locator("#boat-bars button").first.click()
+                page.reload()
+                assert page.inner_text("#boat-left") == "326"
+                assert page.inner_text("#boat-right") == "64"
+                page.click("#boat-again")
+                page.locator("#boat-slide").press("ArrowRight")
+                assert page.inner_text("#boat-left") == "196"
+                page.locator("#boat-slide").press("Enter")
+                assert "Off by 135" in page.inner_text("#boat-takeaway")
+                page.click("#boat-next")
+                assert "Alderney" in page.text_content("#boat-date")
+                page.click("#boat-choose summary")
+                page.select_option("#boat-day", "2026-07-01")
+                page.click("#boat-play")
+                assert "2,239" in page.inner_text("#boat-prompt")
+                page.locator("#boat-picks button").last.click()
+                assert "1,119 to Halifax" in page.inner_text("#boat-result")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.click("#boat-open")
+                page.locator("#tides-play").wait_for()
+                assert page.input_value("#tides-day") == "2026-07-01"
+                assert page.locator("#boats").is_hidden()
+                page.click("#tides-play")
+                page.locator("#boat-picks button").first.wait_for()
+                assert page.input_value("#boat-day") == "2026-07-01"
+                page.set_viewport_size({"width": 1280, "height": 1000})
+                page.goto(home + "#boats=woodside&view=play")
+                page.locator("#boat-picks button").first.wait_for()
+                assert "390" in page.inner_text("#boat-prompt")
                 page.locator("#chart .hour").first.wait_for()
                 page.wait_for_selector("#tides-result:not(:empty)")
                 assert "83.6% to 15.6%" in page.inner_text("#tides-result")

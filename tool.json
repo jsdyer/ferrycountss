@@ -1,13 +1,15 @@
 {
   "id": "ferrycountss",
   "title": "Ferry Counts",
-  "description": "Compare Halifax and Vancouver ferry crowds by hour. Pick an Alderney ferry window for the sights or check SeaBus sailing times.",
+  "description": "Guess which way the ferry crowd went, compare hourly boardings in Halifax and Vancouver, pick a window or check SeaBus times.",
   "category": "places",
   "tags": [
     "Halifax",
     "ferry",
     "transit",
     "ridership",
+    "ferry game",
+    "commuter quiz",
     "Alderney",
     "Woodside",
     "Nova Scotia",

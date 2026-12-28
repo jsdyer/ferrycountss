@@ -33,6 +33,8 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
         self.assertIn('href="./style.css"', page)
+        embedded = page.split('id="boat-archive">')[1].split('</script>')[0]
+        self.assertEqual(json.loads(embedded), json.loads((self.root / "web/data/tides.json").read_text()))
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
